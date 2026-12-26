@@ -397,5 +397,205 @@
   "visi": "Menjadi lembaga pendidikan yang unggul dalam mencetak generasi berilmu, berakhlak mulia, mandiri, dan berdaya saing.",
   "whatsapp": "",
   "youtube": ""
- }
+ },
+ "banner": [
+  {
+   "id": 1001,
+   "halaman": "Beranda",
+   "judul": "MEMBANGUN GENERASI CERDAS, BERAKHLAK MULIA, DAN BERPRESTASI",
+   "isi": "Yayasan Perguruan Al-Falah berkomitmen menghadirkan pendidikan berkualitas untuk membentuk generasi masa depan yang berilmu, berkarakter, dan berlandaskan nilai-nilai keislaman.",
+   "ilustrasi": "hero",
+   "tombol": "Jelajahi Yayasan",
+   "tautan": "#profil-lengkap",
+   "foto": "foto/banner-my42w8860.jpg",
+   "tampil": true
+  },
+  {
+   "id": 1002,
+   "halaman": "Beranda",
+   "judul": "Ilmu dan akhlak tumbuh bersama",
+   "isi": "Kami percaya pendidikan yang baik menumbuhkan ilmu dan akhlak secara bersamaan. Keyakinan itu menjadi dasar setiap kegiatan belajar di lingkungan yayasan.",
+   "ilustrasi": "quran",
+   "tombol": "Lihat Unit Pendidikan",
+   "tautan": "#halaman-pendidikan",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1003,
+   "halaman": "Beranda",
+   "judul": "Mari Bergabung Bersama Keluarga Besar Al-Falah",
+   "isi": "Wujudkan masa depan generasi yang cerdas, berkarakter, dan berakhlak mulia bersama Yayasan Perguruan Al-Falah.",
+   "ilustrasi": "toga",
+   "tombol": "Informasi Pendaftaran",
+   "tautan": "#pendaftaran",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1004,
+   "halaman": "Profil Yayasan",
+   "judul": "Profil Yayasan Perguruan Al-Falah  JAKARTA",
+   "isi": "Kami percaya pendidikan yang baik menumbuhkan ilmu dan akhlak secara bersamaan. Keyakinan itu menjadi dasar setiap kegiatan belajar di lingkungan yayasan.",
+   "ilustrasi": "gedung",
+   "tombol": "Hubungi Kami",
+   "tautan": "#halaman-kontak",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1005,
+   "halaman": "Profil Yayasan",
+   "judul": "Visi yang kami tuju",
+   "isi": "Menjadi lembaga pendidikan yang unggul dalam mencetak generasi berilmu, berakhlak mulia, mandiri, dan berdaya saing.",
+   "ilustrasi": "perpustakaan",
+   "tombol": "",
+   "tautan": "",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1006,
+   "halaman": "Profil Yayasan",
+   "judul": "Komitmen kami untuk pendidikan",
+   "isi": "Menghadirkan pendidikan berkualitas dalam lingkungan yang aman dan nyaman, agar setiap peserta didik tumbuh menjadi pribadi yang berilmu, berkarakter, dan berlandaskan nilai-nilai keislaman.",
+   "ilustrasi": "kelas",
+   "tombol": "Lihat Unit Pendidikan",
+   "tautan": "#halaman-pendidikan",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1007,
+   "halaman": "Pendidikan",
+   "judul": "Pendidikan untuk setiap tahap tumbuh kembang",
+   "isi": "Kenali jenjang pendidikan dan pendampingan belajarnya.",
+   "ilustrasi": "buku",
+   "tombol": "Informasi Pendaftaran",
+   "tautan": "#pendaftaran",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1008,
+   "halaman": "Pendidikan",
+   "judul": "Belajar dengan rasa ingin tahu",
+   "isi": "Anak berani bertanya, mencoba, dan menemukan jawabannya sendiri.",
+   "ilustrasi": "sains",
+   "tombol": "",
+   "tautan": "",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1009,
+   "halaman": "Pendidikan",
+   "judul": "Berilmu dan berakhlak mulia",
+   "isi": "Nilai keislaman hadir dalam pelajaran dan kebiasaan sehari-hari.",
+   "ilustrasi": "quran",
+   "tombol": "",
+   "tautan": "",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1010,
+   "halaman": "Galeri",
+   "judul": "Belajar, beribadah, dan berkarya bersama",
+   "isi": "Lihat suasana kegiatan di lingkungan yayasan.",
+   "ilustrasi": "lapangan",
+   "tombol": "",
+   "tautan": "",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1011,
+   "halaman": "Galeri",
+   "judul": "Ruang untuk setiap bakat",
+   "isi": "Setiap anak punya kesempatan menemukan dan mengasah minatnya.",
+   "ilustrasi": "piala",
+   "tombol": "",
+   "tautan": "",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1012,
+   "halaman": "Galeri",
+   "judul": "Kebersamaan yang menguatkan",
+   "isi": "Acara dan kegiatan yang mempererat keluarga besar yayasan.",
+   "ilustrasi": "acara",
+   "tombol": "",
+   "tautan": "",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1013,
+   "halaman": "Berita",
+   "judul": "Berita dan Artikel",
+   "isi": "Kabar yayasan dan bacaan untuk orang tua, siswa, dan pendidik.",
+   "ilustrasi": "perpustakaan",
+   "tombol": "",
+   "tautan": "",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1014,
+   "halaman": "Berita",
+   "judul": "Bacaan untuk menemani anak belajar",
+   "isi": "Gagasan sederhana yang bisa dicoba di rumah.",
+   "ilustrasi": "buku",
+   "tombol": "",
+   "tautan": "",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1015,
+   "halaman": "Kontak",
+   "judul": "Ada yang ingin ditanyakan?",
+   "isi": "Kami siap membantu dengan informasi yang Anda perlukan.",
+   "ilustrasi": "gedung",
+   "tombol": "",
+   "tautan": "",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1016,
+   "halaman": "Kontak",
+   "judul": "Rencanakan kunjungan Anda",
+   "isi": "Hubungi kami lebih dulu supaya kunjungan Anda bisa disiapkan.",
+   "ilustrasi": "taman",
+   "tombol": "Informasi Pendaftaran",
+   "tautan": "#pendaftaran",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1017,
+   "halaman": "Pendaftaran",
+   "judul": "Informasi Pendaftaran",
+   "isi": "Jadwal, persyaratan, biaya, dan cara mendaftar di Yayasan Perguruan Al-Falah  JAKARTA.",
+   "ilustrasi": "toga",
+   "tombol": "Hubungi Kami",
+   "tautan": "#halaman-kontak",
+   "foto": "",
+   "tampil": true
+  },
+  {
+   "id": 1018,
+   "halaman": "Pendaftaran",
+   "judul": "Langkah awal untuk masa depan anak",
+   "isi": "Temukan jenjang yang sesuai dengan usia dan kebutuhannya.",
+   "ilustrasi": "balok",
+   "tombol": "Lihat Unit Pendidikan",
+   "tautan": "#halaman-pendidikan",
+   "foto": "",
+   "tampil": true
+  }
+ ]
 }
