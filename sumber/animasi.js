@@ -5,11 +5,11 @@ import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
-gsap.defaults({ ease: 'power3.out', duration: 1 });
+gsap.defaults({ ease: 'power3.out', duration: 0.75 });
 
 export function buatGulir() {
     const gerak = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lenis = gerak ? new Lenis({ lerp: 0.09, wheelMultiplier: 0.95 }) : null;
+    const lenis = gerak ? new Lenis({ lerp: 0.13, wheelMultiplier: 0.95 }) : null;
     if (lenis) {
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -18,7 +18,7 @@ export function buatGulir() {
     return {
         gerak,
         ke(el, langsung = false) {
-            if (lenis) lenis.scrollTo(el, { duration: 1.4, immediate: langsung, force: true });
+            if (lenis) lenis.scrollTo(el, { duration: 0.9, immediate: langsung, force: true });
             else el === 0 ? scrollTo(0, 0) : el.scrollIntoView();
         },
         berhenti: () => lenis?.stop(),
@@ -39,7 +39,7 @@ export function pasangAnimasi(akar = document) {
                 type: 'lines', mask: 'lines', autoSplit: true,
                 onSplit: (s) => {
                     gsap.set(el, { visibility: 'visible' });
-                    return gsap.from(s.lines, { yPercent: 105, duration: 1.1, stagger: 0.1, ease: 'power4.out', delay: el.dataset.judul === 'awal' ? 0.15 : 0, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+                    return gsap.from(s.lines, { yPercent: 105, duration: 0.8, stagger: 0.07, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
                 },
             });
         });
@@ -49,7 +49,7 @@ export function pasangAnimasi(akar = document) {
         q('[data-kelompok]').forEach((k) => {
             const anak = [...k.children];
             gsap.set(anak, { autoAlpha: 0, y: 60 });
-            ScrollTrigger.batch(anak, { start: 'top 90%', once: true, onEnter: (e) => gsap.to(e, { autoAlpha: 1, y: 0, stagger: 0.11, overwrite: true, clearProps: 'transform' }) });
+            ScrollTrigger.batch(anak, { start: 'top 90%', once: true, onEnter: (e) => gsap.to(e, { autoAlpha: 1, y: 0, stagger: 0.07, overwrite: true, clearProps: 'transform' }) });
         });
 
         // Foto terbuka dari bawah lalu bergeser pelan

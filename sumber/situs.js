@@ -30,7 +30,7 @@ function pasangForm(s) {
 }
 
 async function mulai() {
-    const r = await fetch('data.json', { cache: 'no-cache' });
+    const r = await (window.dataSitus ?? fetch('data.json', { cache: 'no-cache' }));
     if (!r.ok) throw new Error(r.status);
     const d = await r.json();
     isi.insertAdjacentHTML('beforebegin', T.kepala(d));
