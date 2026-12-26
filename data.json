@@ -1,0 +1,401 @@
+{
+ "artikel": [
+  {
+   "id": 1,
+   "judul": "Membiasakan anak membaca di rumah",
+   "slug": "membiasakan-membaca-di-rumah",
+   "ringkasan": "Kebiasaan membaca tumbuh dari waktu singkat yang diulang setiap hari, bukan dari paksaan.",
+   "isi": "<p>Banyak orang tua ingin anaknya gemar membaca, tetapi bingung harus mulai dari mana. Kabar baiknya, langkah pertama tidak perlu besar. Sepuluh menit yang tenang setiap hari sudah cukup untuk memulai.</p><h2>Biarkan anak memilih</h2><p>Buku yang dipilih sendiri lebih mungkin dibaca sampai selesai. Komik, cerita bergambar, atau buku tentang hewan sama baiknya untuk membangun kebiasaan.</p><p>Tugas orang tua adalah menyediakan pilihan yang sesuai usia dan menemani ketika anak bertanya.</p><h2>Jadikan bagian dari rutinitas</h2><p>Pilih waktu yang sama setiap hari, misalnya setelah salat Magrib atau sebelum tidur. Letakkan gawai di ruangan lain agar perhatian tidak terbagi.</p><p>Anak juga belajar dari contoh. Ketika orang tua ikut membaca, pesan yang diterima anak jauh lebih kuat daripada nasihat.</p><h2>Bicarakan isinya</h2><p>Tanyakan bagian mana yang paling disukai dan mengapa. Obrolan ringan seperti ini melatih anak memahami bacaan sekaligus berani menyampaikan pendapat.</p>",
+   "ilustrasi": "perpustakaan",
+   "terbit": true,
+   "contoh": true,
+   "tanggal": "",
+   "foto": ""
+  },
+  {
+   "id": 2,
+   "judul": "Menyiapkan anak untuk hari pertama sekolah",
+   "slug": "menyiapkan-hari-pertama-sekolah",
+   "ringkasan": "Beberapa persiapan kecil di rumah membantu anak datang ke sekolah dengan tenang dan percaya diri.",
+   "isi": "<p>Hari pertama sekolah bisa terasa mendebarkan, baik bagi anak maupun orang tua. Rasa gugup itu wajar. Persiapan yang dilakukan beberapa hari sebelumnya akan banyak membantu.</p><h2>Atur ulang jam tidur</h2><p>Mulailah tidur dan bangun sesuai jadwal sekolah sekitar satu minggu sebelumnya. Anak yang cukup tidur lebih mudah berkonsentrasi dan mengelola emosinya.</p><h2>Libatkan anak</h2><p>Ajak anak menyiapkan tas, seragam, dan alat tulis pada malam sebelumnya. Ia akan merasa memiliki peran dalam harinya sendiri.</p><h2>Berpamitan dengan singkat</h2><p>Berpamitanlah dengan hangat dan yakin, lalu sebutkan kapan ia akan dijemput. Perpisahan yang singkat dan jelas membuat anak merasa aman.</p>",
+   "ilustrasi": "gedung",
+   "terbit": true,
+   "contoh": true,
+   "tanggal": "",
+   "foto": ""
+  },
+  {
+   "id": 3,
+   "judul": "Menumbuhkan adab kepada guru sejak dini",
+   "slug": "menumbuhkan-adab-kepada-guru",
+   "ringkasan": "Rasa hormat kepada guru dipelajari dari kebiasaan sederhana di rumah dan di kelas.",
+   "isi": "<p>Dalam tradisi pendidikan Islam, adab mendapat tempat yang penting dalam menuntut ilmu. Anak yang menghormati gurunya cenderung lebih siap mendengar, bertanya, dan menerima bimbingan.</p><h2>Mulai dari cara berbicara</h2><p>Biasakan anak mengucap salam, meminta izin, dan mendengarkan sampai selesai. Kebiasaan ini paling mudah tumbuh bila juga dipraktikkan di rumah.</p><h2>Jaga ucapan tentang guru</h2><p>Anak meniru cara orang tuanya membicarakan guru. Bila ada hal yang perlu disampaikan, bicarakan langsung dengan guru secara baik, bukan di depan anak.</p><h2>Hormat dan berani bertanya</h2><p>Menghormati guru bukan berarti diam. Ajarkan anak mengajukan pertanyaan atau pendapat berbeda dengan bahasa yang santun.</p>",
+   "ilustrasi": "quran",
+   "terbit": true,
+   "contoh": true,
+   "tanggal": "",
+   "foto": ""
+  }
+ ],
+ "unit": [
+  {
+   "id": 4,
+   "nama": "Pendidikan Anak Usia Dini",
+   "slug": "paud-tk",
+   "jenjang": "PAUD/TK",
+   "ringkasan": "Belajar lewat bermain, bercerita, dan pembiasaan baik sejak dini.",
+   "ilustrasi": "balok",
+   "rincian": [
+    {
+     "isi": null,
+     "label": "Nama resmi unit"
+    },
+    {
+     "isi": null,
+     "label": "Alamat"
+    },
+    {
+     "isi": null,
+     "label": "Kepala unit"
+    },
+    {
+     "isi": null,
+     "label": "Akreditasi"
+    },
+    {
+     "isi": null,
+     "label": "Jam belajar"
+    }
+   ],
+   "resmi": false,
+   "tampil": true,
+   "foto": "",
+   "isi": ""
+  },
+  {
+   "id": 5,
+   "nama": "Sekolah Dasar",
+   "slug": "sd-mi",
+   "jenjang": "SD/MI",
+   "ringkasan": "Menguatkan dasar membaca, berhitung, ibadah, dan adab.",
+   "ilustrasi": "buku",
+   "rincian": [
+    {
+     "isi": null,
+     "label": "Nama resmi unit"
+    },
+    {
+     "isi": null,
+     "label": "Alamat"
+    },
+    {
+     "isi": null,
+     "label": "Kepala unit"
+    },
+    {
+     "isi": null,
+     "label": "Akreditasi"
+    },
+    {
+     "isi": null,
+     "label": "Jam belajar"
+    }
+   ],
+   "resmi": false,
+   "tampil": true,
+   "foto": "",
+   "isi": ""
+  },
+  {
+   "id": 6,
+   "nama": "Sekolah Menengah Pertama",
+   "slug": "smp-mts",
+   "jenjang": "SMP/MTs",
+   "ringkasan": "Mendampingi remaja mengenali minat dan tanggung jawabnya.",
+   "ilustrasi": "sains",
+   "rincian": [
+    {
+     "isi": null,
+     "label": "Nama resmi unit"
+    },
+    {
+     "isi": null,
+     "label": "Alamat"
+    },
+    {
+     "isi": null,
+     "label": "Kepala unit"
+    },
+    {
+     "isi": null,
+     "label": "Akreditasi"
+    },
+    {
+     "isi": null,
+     "label": "Jam belajar"
+    }
+   ],
+   "resmi": false,
+   "tampil": true,
+   "foto": "",
+   "isi": ""
+  },
+  {
+   "id": 7,
+   "nama": "Sekolah Menengah Atas",
+   "slug": "sma-ma-smk",
+   "jenjang": "SMA/MA/SMK",
+   "ringkasan": "Menyiapkan bekal ilmu dan karakter untuk jenjang berikutnya.",
+   "ilustrasi": "toga",
+   "rincian": [
+    {
+     "isi": null,
+     "label": "Nama resmi unit"
+    },
+    {
+     "isi": null,
+     "label": "Alamat"
+    },
+    {
+     "isi": null,
+     "label": "Kepala unit"
+    },
+    {
+     "isi": null,
+     "label": "Akreditasi"
+    },
+    {
+     "isi": null,
+     "label": "Jam belajar"
+    }
+   ],
+   "resmi": false,
+   "tampil": true,
+   "foto": "",
+   "isi": ""
+  }
+ ],
+ "keunggulan": [
+  {
+   "id": 8,
+   "judul": "Pendidikan Berkarakter Islami",
+   "isi": "Nilai keislaman hadir dalam pelajaran dan kebiasaan sehari-hari.",
+   "ikon": "heart",
+   "tampil": true
+  },
+  {
+   "id": 9,
+   "judul": "Tenaga Pendidik Profesional",
+   "isi": "Guru membimbing dengan ilmu, kesabaran, dan keteladanan.",
+   "ikon": "academic-cap",
+   "tampil": true
+  },
+  {
+   "id": 10,
+   "judul": "Lingkungan Belajar Kondusif",
+   "isi": "Suasana yang aman dan nyaman membuat anak berani bertanya.",
+   "ikon": "sun",
+   "tampil": true
+  },
+  {
+   "id": 11,
+   "judul": "Pengembangan Bakat dan Prestasi",
+   "isi": "Setiap anak diberi ruang untuk menemukan dan mengasah minatnya.",
+   "ikon": "trophy",
+   "tampil": true
+  },
+  {
+   "id": 12,
+   "judul": "Pembinaan Akhlak dan Spiritual",
+   "isi": "Ibadah dan adab dibiasakan, bukan sekadar diajarkan.",
+   "ikon": "moon",
+   "tampil": true
+  }
+ ],
+ "galeri": [
+  {
+   "id": 13,
+   "judul": "Suasana ruang kelas",
+   "ilustrasi": "kelas",
+   "rasio": "lebar",
+   "kategori": "Kegiatan Belajar",
+   "tampil": true,
+   "foto": ""
+  },
+  {
+   "id": 14,
+   "judul": "Membaca Al-Qur'an",
+   "ilustrasi": "quran",
+   "rasio": "tegak",
+   "kategori": "Kegiatan Keagamaan",
+   "tampil": true,
+   "foto": ""
+  },
+  {
+   "id": 15,
+   "judul": "Latihan di lapangan",
+   "ilustrasi": "lapangan",
+   "rasio": "persegi",
+   "kategori": "Kegiatan Ekstrakurikuler",
+   "tampil": true,
+   "foto": ""
+  },
+  {
+   "id": 16,
+   "judul": "Piala dan penghargaan",
+   "ilustrasi": "piala",
+   "rasio": "tegak",
+   "kategori": "Prestasi Siswa",
+   "tampil": true,
+   "foto": ""
+  },
+  {
+   "id": 17,
+   "judul": "Panggung acara",
+   "ilustrasi": "acara",
+   "rasio": "lebar",
+   "kategori": "Acara Yayasan",
+   "tampil": true,
+   "foto": ""
+  },
+  {
+   "id": 18,
+   "judul": "Sudut baca",
+   "ilustrasi": "perpustakaan",
+   "rasio": "persegi",
+   "kategori": "Kegiatan Belajar",
+   "tampil": true,
+   "foto": ""
+  },
+  {
+   "id": 19,
+   "judul": "Praktik sains",
+   "ilustrasi": "sains",
+   "rasio": "tegak",
+   "kategori": "Kegiatan Belajar",
+   "tampil": true,
+   "foto": ""
+  },
+  {
+   "id": 20,
+   "judul": "Merawat taman",
+   "ilustrasi": "taman",
+   "rasio": "lebar",
+   "kategori": "Kegiatan Ekstrakurikuler",
+   "tampil": true,
+   "foto": ""
+  },
+  {
+   "id": 21,
+   "judul": "Buku dan alat belajar",
+   "ilustrasi": "buku",
+   "rasio": "persegi",
+   "kategori": "Kegiatan Belajar",
+   "tampil": true,
+   "foto": ""
+  }
+ ],
+ "kategori": [
+  {
+   "id": 22,
+   "nama": "Kegiatan Belajar"
+  },
+  {
+   "id": 23,
+   "nama": "Kegiatan Keagamaan"
+  },
+  {
+   "id": 24,
+   "nama": "Kegiatan Ekstrakurikuler"
+  },
+  {
+   "id": 25,
+   "nama": "Prestasi Siswa"
+  },
+  {
+   "id": 26,
+   "nama": "Acara Yayasan"
+  }
+ ],
+ "testimoni": [
+  {
+   "id": 27,
+   "peran": "Orang tua siswa",
+   "nama": "",
+   "kutipan": "",
+   "tampil": true
+  },
+  {
+   "id": 28,
+   "peran": "Alumni",
+   "nama": "",
+   "kutipan": "",
+   "tampil": true
+  },
+  {
+   "id": 29,
+   "peran": "Tenaga pendidik",
+   "nama": "",
+   "kutipan": "",
+   "tampil": true
+  }
+ ],
+ "set": {
+  "ajakan_isi": "Wujudkan masa depan generasi yang cerdas, berkarakter, dan berakhlak mulia bersama Yayasan Perguruan Al-Falah.",
+  "ajakan_judul": "Mari Bergabung Bersama Keluarga Besar Al-Falah",
+  "alamat": "",
+  "daftar_biaya": "",
+  "daftar_cara": "",
+  "daftar_jadwal": "",
+  "daftar_syarat": "",
+  "deskripsi": "Menghadirkan pendidikan berkualitas untuk generasi yang berilmu, berkarakter, dan berlandaskan nilai-nilai keislaman.",
+  "email": "",
+  "facebook": "",
+  "hero_deskripsi": "Yayasan Perguruan Al-Falah berkomitmen menghadirkan pendidikan berkualitas untuk membentuk generasi masa depan yang berilmu, berkarakter, dan berlandaskan nilai-nilai keislaman.",
+  "hero_foto": "",
+  "hero_judul": "MEMBANGUN GENERASI CERDAS, BERAKHLAK MULIA, DAN BERPRESTASI",
+  "instagram": "",
+  "jam_layanan": "",
+  "komitmen": "Menghadirkan pendidikan berkualitas dalam lingkungan yang aman dan nyaman, agar setiap peserta didik tumbuh menjadi pribadi yang berilmu, berkarakter, dan berlandaskan nilai-nilai keislaman.",
+  "logo": "",
+  "misi": [
+   "Menyelenggarakan pendidikan berkualitas.",
+   "Membentuk karakter dan akhlak mulia.",
+   "Mengembangkan potensi dan kreativitas peserta didik.",
+   "Menanamkan nilai-nilai keislaman dalam kehidupan.",
+   "Menciptakan lingkungan pendidikan yang aman dan nyaman."
+  ],
+  "mode_contoh": true,
+  "nama": "Yayasan Perguruan Al-Falah",
+  "nilai": [
+   {
+    "isi": "Belajar dengan sungguh-sungguh dan terus ingin tahu.",
+    "nama": "Berilmu"
+   },
+   {
+    "isi": "Menjaga adab kepada Allah, sesama, dan lingkungan.",
+    "nama": "Berakhlak mulia"
+   },
+   {
+    "isi": "Bertanggung jawab atas diri, tugas, dan pilihannya.",
+    "nama": "Mandiri"
+   },
+   {
+    "isi": "Siap berkarya dan memberi manfaat di mana pun berada.",
+    "nama": "Berdaya saing"
+   }
+  ],
+  "pengantar": "Kami percaya pendidikan yang baik menumbuhkan ilmu dan akhlak secara bersamaan. Keyakinan itu menjadi dasar setiap kegiatan belajar di lingkungan yayasan.",
+  "peta_embed": "",
+  "profil_foto": "",
+  "profil_judul": "Lebih Dekat dengan Yayasan Perguruan Al-Falah",
+  "sejarah": "",
+  "statistik_pendidik": "",
+  "statistik_siswa": "",
+  "statistik_unit": "",
+  "tahun_berdiri": "",
+  "visi": "Menjadi lembaga pendidikan yang unggul dalam mencetak generasi berilmu, berakhlak mulia, mandiri, dan berdaya saing.",
+  "whatsapp": "",
+  "youtube": ""
+ }
+}

@@ -1,0 +1,70 @@
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-500.css";
+@import "@fontsource/inter/latin-600.css";
+@import "tailwindcss" source("./");
+@source "../index.html";
+
+@theme {
+    --color-forest: #0b3d2e;
+    --color-forest-deep: #062a1f;
+    --color-gold: #d4af37;
+    --color-gold-soft: #ecd894;
+    --color-mint: #eaf3ee;
+    --color-ink: #10271e;
+    --color-muted: #4b6158;
+    --color-galat: #b3261e;
+    --font-heading: "Poppins", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+    html { color-scheme: light; scroll-padding-top: 5.5rem; }
+    body { background: #fff; color: var(--color-ink); font-family: var(--font-body); line-height: 1.65; overflow-x: clip; }
+    h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+    button:not(:disabled) { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+}
+
+@utility wadah { width: 100%; max-width: 77.5rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+@utility bagian { padding-block: clamp(5rem, 10vw, 8.5rem); }
+@utility judul-bagian { font-size: clamp(1.85rem, 3.6vw, 2.9rem); }
+@utility lengkung { clip-path: url(#klip-lengkung); }
+
+/* Teks dari editor panel admin */
+.isi-kaya > * + * { margin-top: 1rem; }
+.isi-kaya :is(h2, h3) { color: var(--color-forest); font-size: 1.5rem; margin-top: 2.5rem; }
+.isi-kaya h3 { font-size: 1.2rem; margin-top: 1.75rem; }
+.isi-kaya > :first-child { margin-top: 0; }
+.isi-kaya ul { list-style: disc; padding-left: 1.4rem; }
+.isi-kaya ol { list-style: decimal; padding-left: 1.4rem; }
+.isi-kaya a { text-decoration: underline; text-underline-offset: 4px; }
+.isi-kaya blockquote { padding-left: 1.5rem; border-left: 2px solid var(--color-gold); font-size: 1.15em; }
+
+/* Akordeon */
+.lipat { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.lipat > div { overflow: hidden; visibility: hidden; transition: visibility 0.4s; }
+[aria-expanded="true"] .tanda { transform: rotate(45deg); }
+.terbuka > .lipat { grid-template-rows: 1fr; }
+.terbuka > .lipat > div { visibility: visible; }
+
+/* Navigasi */
+#kepala.padat { background: #fff; color: var(--color-forest); box-shadow: 0 1px 0 #0b3d2e1f; }
+#kepala.padat .logo-terang, #kepala:not(.padat) .logo-gelap { display: none; }
+#menu-ponsel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.4s; }
+#kepala.buka #menu-ponsel { grid-template-rows: 1fr; visibility: visible; }
+#kepala.buka .ikon-buka, #kepala:not(.buka) .ikon-tutup { display: none; }
+
+/* Gulir halus */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* Keadaan awal animasi. Kelas "gerak" hanya ada bila pengunjung mengizinkan gerakan. */
+.gerak :is([data-muncul], [data-kelompok] > *, [data-judul], [data-buka]) { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
