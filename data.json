@@ -173,6 +173,19 @@
    "tampil": true,
    "foto": "",
    "isi": ""
+  },
+  {
+   "id": 1019,
+   "nama": "tk",
+   "jenjang": "tk",
+   "ringkasan": "tk",
+   "isi": "tk",
+   "foto": "foto/unit-my4a7yht0.jpg",
+   "ilustrasi": "gedung",
+   "rincian": [],
+   "resmi": false,
+   "tampil": true,
+   "slug": "tk"
   }
  ],
  "keunggulan": [
