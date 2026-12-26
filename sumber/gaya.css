@@ -124,15 +124,37 @@ html.lenis, html.lenis body { height: auto; }
     [data-form] :is(input, select, textarea):hover { translate: 0 -2px; border-color: var(--color-forest); box-shadow: 0 10px 20px -14px #0b3d2e99; }
 }
 
-/* Pembuka: nama yayasan, lalu terbuka seperti gerbang */
+/* Pembuka: nama yayasan, lalu dua daun pintu terbuka */
 .ada-pembuka { overflow: hidden; }
 #pembuka { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; color: #fff; overflow: hidden; cursor: pointer; }
-#pembuka .daun { position: absolute; top: 0; bottom: 0; width: 50.1%; background: var(--color-forest-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 72 72'%3E%3Cpath d='M72 36L61.46 46.54V61.46H46.54L36 72L25.46 61.46H10.54V46.54L0 36L10.54 25.46V10.54H25.46L36 0L46.54 10.54H61.46V25.46Z' fill='none' stroke='%23d4af37' stroke-opacity='.13'/%3E%3C/svg%3E"); transition: transform 1s 0.18s cubic-bezier(0.7, 0, 0.2, 1); }
-#pembuka .kiri { left: 0; background-position: right center; }
-#pembuka .kanan { right: 0; background-position: left center; }
-#pembuka .daun::after { content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: var(--color-gold); opacity: 0; transition: opacity 0.25s; }
+#pembuka { perspective: max(1500px, 125vw); perspective-origin: 50% 48%; background: var(--color-forest-deep); }
+#pembuka .cahaya { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 75% 95% at 50% 55%, #fffbe6 0%, #fbe8a6 38%, #d4af37cc 70%, #d4af3766 100%); }
+#pembuka .daun { --garis: #d4af3799; position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; backface-visibility: hidden; background: linear-gradient(to var(--arah), #04211a, #0b3d2e 22%, #0d4735 78%, #072e22 97%, #04211a); }
+#pembuka .kiri { --arah: right; left: 0; transform-origin: left center; }
+#pembuka .kanan { --arah: left; right: 0; transform-origin: right center; }
+/* Lengkung besar terbagi di kedua daun pintu */
+#pembuka .bingkai, #pembuka .ukiran { position: absolute; top: 7%; bottom: 25%; border: 2px solid var(--garis); }
+#pembuka .bingkai { box-shadow: inset 0 0 0 7px #04211a80, inset 0 0 0 8.5px #d4af3759, 0 14px 34px #02140f80; }
+#pembuka .ukiran { top: calc(7% + 20px); bottom: calc(25% + 20px); border-width: 1px; border-color: #d4af3740; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M72 36L61.46 46.54V61.46H46.54L36 72L25.46 61.46H10.54V46.54L0 36L10.54 25.46V10.54H25.46L36 0L46.54 10.54H61.46V25.46ZM50.4 36L46.18 40.22V46.18H40.22L36 50.4L31.78 46.18H25.82V40.22L21.6 36L25.82 31.78V25.82H31.78L36 21.6L40.22 25.82H46.18V31.78Z' fill='none' stroke='%23d4af37' stroke-opacity='.17'/%3E%3C/svg%3E"), #062a1f80; }
+#pembuka .kiri .bingkai { left: 11%; right: clamp(16px, 4%, 34px); border-top-left-radius: 100% 58%; }
+#pembuka .kiri .ukiran { left: calc(11% + 20px); right: calc(clamp(16px, 4%, 34px) + 20px); border-top-left-radius: 100% 58%; }
+#pembuka .kanan .bingkai { right: 11%; left: clamp(16px, 4%, 34px); border-top-right-radius: 100% 58%; }
+#pembuka .kanan .ukiran { right: calc(11% + 20px); left: calc(clamp(16px, 4%, 34px) + 20px); border-top-right-radius: 100% 58%; }
+#pembuka .papan { position: absolute; bottom: 5%; height: 15%; border: 2px solid var(--garis); box-shadow: inset 0 0 0 7px #04211a80, inset 0 0 0 8.5px #d4af3759; }
+#pembuka .kiri .papan { left: 11%; right: clamp(16px, 4%, 34px); }
+#pembuka .kanan .papan { right: 11%; left: clamp(16px, 4%, 34px); }
+#pembuka .daun::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; background: linear-gradient(#ecd894, #b8932a); }
 #pembuka .kiri::after { right: 0; }
 #pembuka .kanan::after { left: 0; }
+/* Celah pintu diredupkan di belakang nama supaya tulisannya terbaca, lalu menyala saat dibuka */
+#pembuka .isi-pembuka::before { content: ""; position: absolute; inset: 0 50%; width: 60px; margin-left: -30px; background: linear-gradient(90deg, #05251b00, #05251b 30%, #05251b 70%, #05251b00); mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent); }
+#pembuka .isi-pembuka > * { position: relative; }
+/* Gagang cincin */
+#pembuka .gagang { position: absolute; top: 72%; width: clamp(20px, 3vw, 30px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fbeab0, #d4af37 50%, #8f7222); box-shadow: 0 4px 10px #02140f; }
+#pembuka .gagang u { position: absolute; left: 50%; top: 45%; width: 190%; aspect-ratio: 1; margin-left: -95%; border: clamp(4px, 0.5vw, 6px) solid #d4af37; border-radius: 50%; box-shadow: 0 6px 10px #02140f99, inset 0 2px 3px #02140f80; transform-origin: 50% 0; }
+#pembuka .kiri .gagang { right: clamp(22px, 5%, 46px); }
+#pembuka .kanan .gagang { left: clamp(22px, 5%, 46px); }
+#pembuka .bayang { position: absolute; inset: 0; opacity: 0; background: #02140f; }
 #pembuka .isi-pembuka { position: relative; display: grid; justify-items: center; padding: 1.5rem; text-align: center; transition: opacity 0.3s, scale 0.4s ease-in; }
 #pembuka svg { width: clamp(5.5rem, 16vw, 8.5rem); stroke: var(--color-gold); stroke-width: 1.3; animation: putar-pembuka 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 #pembuka path { stroke-dasharray: 1; animation: gambar 1.3s cubic-bezier(0.5, 0, 0.2, 1) both; }
@@ -148,9 +170,18 @@ html.lenis, html.lenis body { height: auto; }
 #pembuka.terbuka { pointer-events: none; }
 #pembuka.terbuka .isi-pembuka { opacity: 0; scale: 1.12; }
 #pembuka.terbuka button { opacity: 0; }
-#pembuka.terbuka .daun::after { opacity: 1; }
-#pembuka.terbuka .kiri { transform: translateX(-101%); }
-#pembuka.terbuka .kanan { transform: translateX(101%); }
+#pembuka.terbuka { background: none; }
+#pembuka.terbuka .kiri { animation: pintu-kiri 2s both; }
+#pembuka.terbuka .kanan { animation: pintu-kanan 2s both; }
+#pembuka.terbuka .bayang { animation: bayang-pintu 2s both; }
+#pembuka.terbuka .cahaya { animation: cahaya 2s both; }
+#pembuka.terbuka .gagang u { animation: gagang 0.55s ease-in-out both; }
+/* Celah kecil dulu, lalu berayun lebar ke dalam */
+@keyframes pintu-kiri { 0%, 14% { transform: rotateY(0); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); } 34% { transform: rotateY(9deg); animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); } 100% { transform: rotateY(122deg); } }
+@keyframes pintu-kanan { 0%, 14% { transform: rotateY(0); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); } 34% { transform: rotateY(-9deg); animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); } 100% { transform: rotateY(-122deg); } }
+@keyframes bayang-pintu { 0%, 30% { opacity: 0; } 75%, 100% { opacity: 0.6; } }
+@keyframes cahaya { 0%, 38% { opacity: 1; } 78%, 100% { opacity: 0; } }
+@keyframes gagang { 40% { rotate: 24deg; } }
 @keyframes gambar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes putar-pembuka { from { rotate: -60deg; } }
 @keyframes naik-pembuka { from { opacity: 0; translate: 0 0.8rem; } }
