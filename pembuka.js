@@ -62,7 +62,7 @@
         clearInterval(jam);
         removeEventListener('keydown', tekan);
         document.documentElement.classList.remove('ada-pembuka');
-        if (gerbang && !(lewati && performance.now() - sejak < 400)) {
+        if (gerbang && !lewati) {
             el.classList.add('terbuka');
             setTimeout(lanjut, 1500);
             gerbang.buka().then(() => el.remove());
