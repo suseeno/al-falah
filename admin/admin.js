@@ -7,8 +7,14 @@ const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const tgl=(s,o={day:'numeric',month:'short',year:'numeric'})=>s?new Date(s.length>10?s:s+'T12:00').toLocaleDateString('id-ID',o):'';
 const id=o=>({id:Math.max(0,...['artikel','unit','keunggulan','galeri','kategori','testimoni'].flatMap(k=>D[k].map(x=>x.id)))+1,...o});
 const slug=(t,d)=>{const a=t.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||'halaman';let s=a,n=2;while(d.some(x=>x.slug===s))s=`${a}-${n++}`;return s};
-let D=null,berubah=false;
-const ubahTanda=v=>{berubah=v;$('#terbit').disabled=!v;$('#terbit').textContent=v?'Terbitkan ke situs':'Sudah terbit';$('#buang').hidden=!v};
+let D=null,berubah=false,sibuk=false,versi=0,jeda;
+const tombolTerbit=(t,mati,gagal)=>{const b=$('#terbit');b.disabled=mati;b.textContent=t;$('#buang').hidden=!gagal};
+/** Setiap simpan langsung diterbitkan; perubahan yang berdekatan digabung supaya tidak berkali-kali. */
+const ubahTanda=v=>{berubah=v;clearTimeout(jeda);if(!v)return tombolTerbit('Sudah terbit',true);versi++;tombolTerbit('Terbitkan sekarang',false);jeda=setTimeout(kirim,2500)};
+async function kirim(){
+ clearTimeout(jeda);if(sibuk||!berubah)return;sibuk=true;const v=versi;tombolTerbit('Menerbitkan…',true);
+ try{await terbitkan();sibuk=false;if(versi===v){ubahTanda(false);kabar('Berhasil diterbitkan','Situs utama berubah dalam satu sampai beberapa menit.')}else kirim()}
+ catch(x){sibuk=false;tombolTerbit('Coba terbitkan lagi',false,true);const t=`Perubahan belum tampil di situs. ${x.message}`;if(dlg.open)kabar('Belum terbit',x.message);else buka('Belum terbit',`<p style="padding:24px">${e(t)}</p>`,'<button class="tb" data-a="tutup">Tutup</button>')}}
 const baruFoto={},jalur=p=>!p||p.startsWith('data:')?p||'':baruFoto[p]||'../'+p;
 const gbr=r=>jalur(r.foto||`ilustrasi/${r.ilustrasi}.svg`),img=r=>`<img class="kecil" src="${e(gbr(r))}" alt="">`;
 const kosong='<span style="color:var(--sub)">Belum diisi</span>',ILU=Object.entries(S.ilustrasi),IKON=Object.entries(S.ikon);
@@ -87,24 +93,22 @@ const A={
  menu(b){$('.sisi').style.top=innerWidth<=900?$('.atas').getBoundingClientRect().bottom+'px':'';b.setAttribute('aria-expanded',$('.sisi').classList.toggle('on'))},tutup,
  async buang(){buka('Buang perubahan','<p style="padding:24px">Semua perubahan yang belum diterbitkan akan hilang.</p>','<button class="tb b" data-a="ya-buang">Buang perubahan</button><button class="tb" data-a="tutup">Batal</button>')},
  async 'ya-buang'(){tutup();await muat();gambar();kabar('Perubahan dibuang')},
- async terbit(b){b.disabled=true;b.textContent='Menerbitkan…';kunciLayar(true);
-  try{await terbitkan();ubahTanda(false);gambar();kabar('Berhasil diterbitkan','Situs berubah dalam satu sampai beberapa menit.')}
-  catch(x){ubahTanda(true);buka('Belum terbit',`<p style="padding:24px">${e(x.message)}</p>`,'<button class="tb" data-a="tutup">Tutup</button>')}finally{kunciLayar(false)}},
+ terbit(){kirim()},
  keluar(){if(berubah)return buka('Keluar','<p style="padding:24px">Ada perubahan yang belum diterbitkan. Kalau keluar sekarang, perubahan itu hilang.</p>','<button class="tb b" data-a="ya-keluar">Tetap keluar</button><button class="tb" data-a="tutup">Batal</button>');A['ya-keluar']()},
  'ya-keluar'(){berubah=false;sessionStorage.removeItem('kunci-al-falah');location.reload()},
  sakelar(b){b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')},
- tampil(b){const r=D[b.dataset.m].find(x=>x.id==b.dataset.id);r.tampil=!r.tampil;ubahTanda(true);b.setAttribute('aria-checked',r.tampil);kabar(r.tampil?'Ditampilkan di situs':'Disembunyikan dari situs',r[M[b.dataset.m].n])},
+ tampil(b){const r=D[b.dataset.m].find(x=>x.id==b.dataset.id);r.tampil=!r.tampil;ubahTanda(true);b.setAttribute('aria-checked',r.tampil);kabar(r.tampil?'Akan tampil di situs':'Akan disembunyikan','Sedang diterbitkan ke situs utama.')},
  geser(b,n){const d=D[b.dataset.m],i=d.findIndex(x=>x.id==b.dataset.id);[d[i],d[i+n]]=[d[i+n],d[i]];ubahTanda(true);$('#tbl').innerHTML=tabel(b.dataset.m,data(b.dataset.m));const s=`[data-id="${b.dataset.id}"]`;($(`[data-a=${b.dataset.a}]${s}:not(:disabled)`)||$(`.urut${s}:not(:disabled)`))?.focus()},naik(b){A.geser(b,-1)},turun(b){A.geser(b,1)},
  baru(b){const k=b.dataset.m;k==='artikel'?pergi('artikel-0'):A.form(k,{})},ubah(b){const k=b.dataset.m,i=+b.dataset.id;k==='artikel'?pergi('artikel-'+i):A.form(k,D[k].find(x=>x.id===i))},
  form(k,r){buka((r.id?'Ubah ':'Buat ')+M[k].s,`<div class="frm" id="fm">${bidang(M[k].f,r)}</div>`,`<button class="tb u" data-a="simpan" data-m="${k}" data-id="${r.id||''}">Simpan</button><button class="tb" data-a="tutup">Batal</button>`)},
  simpan(b){const k=b.dataset.m,o=baca(M[k].f,$('#fm'));if(!o)return;const r=D[k].find(x=>x.id==b.dataset.id);
   if(k==='kategori'&&D.kategori.some(x=>x!==r&&x.nama===o.nama)){const er=$('[data-f=nama] .er');er.textContent='Kategori ini sudah ada.';er.hidden=false;return}if(k==='unit')o.slug=r?.slug||slug(o.nama,D.unit);
-  if(k==='kategori'&&r)D.galeri.forEach(g=>{if(g.kategori===r.nama)g.kategori=o.nama});r?Object.assign(r,o):D[k].push(id(o));tutup();ubahTanda(true);gambar();kabar(r?'Perubahan tersimpan':'Data baru tersimpan','Tekan Terbitkan supaya tampil di situs.')},
- 'simpan-artikel'(){const o=baca([...FA,...FB,...FC],$('#fa'));if(!o)return;const r=D.artikel.find(x=>x.id===kini.id);r?Object.assign(r,o,{contoh:false}):D.artikel.unshift(id({...o,slug:slug(o.judul,D.artikel)}));ubahTanda(true);pergi('artikel');kabar('Artikel tersimpan','Tekan Terbitkan supaya tampil di situs.')},
- 'simpan-set'(){const o=baca(TAB[kini.t][1],$('#fs'));if(!o)return;Object.assign(D.set,o);ubahTanda(true);kabar('Pengaturan tersimpan','Tekan Terbitkan supaya tampil di situs.')},
+  if(k==='kategori'&&r)D.galeri.forEach(g=>{if(g.kategori===r.nama)g.kategori=o.nama});r?Object.assign(r,o):D[k].push(id(o));tutup();ubahTanda(true);gambar();kabar(r?'Perubahan tersimpan':'Data baru tersimpan','Sedang diterbitkan ke situs utama.')},
+ 'simpan-artikel'(){const o=baca([...FA,...FB,...FC],$('#fa'));if(!o)return;const r=D.artikel.find(x=>x.id===kini.id);r?Object.assign(r,o,{contoh:false}):D.artikel.unshift(id({...o,slug:slug(o.judul,D.artikel)}));ubahTanda(true);pergi('artikel');kabar('Artikel tersimpan','Sedang diterbitkan ke situs utama.')},
+ 'simpan-set'(){const o=baca(TAB[kini.t][1],$('#fs'));if(!o)return;Object.assign(D.set,o);ubahTanda(true);kabar('Pengaturan tersimpan','Sedang diterbitkan ke situs utama.')},
  tab(b){pergi('pengaturan-'+b.dataset.t)},
  hapus(b){const k=b.dataset.m,r=D[k].find(x=>x.id==b.dataset.id);buka(`Hapus ${M[k].s}`,`<p style="padding:24px">Hapus “${e(r[M[k].n])}”? Tindakan ini tidak bisa dibatalkan.</p>`,`<button class="tb b" data-a="ya-hapus" data-m="${k}" data-id="${r.id}">Hapus</button><button class="tb" data-a="tutup">Batal</button>`)},
- 'ya-hapus'(b){const k=b.dataset.m;D[k]=D[k].filter(x=>x.id!=b.dataset.id);tutup();ubahTanda(true);gambar();kabar('Data dihapus','Tekan Terbitkan supaya situs ikut berubah.')},
+ 'ya-hapus'(b){const k=b.dataset.m;D[k]=D[k].filter(x=>x.id!=b.dataset.id);tutup();ubahTanda(true);gambar();kabar('Data dihapus','Sedang diterbitkan ke situs utama.')},
  lihat(){const o=baca([...FA,...FB,...FC],$('#fa'));if(!o)return;buka('Pratinjau di situs',`<div class="lht"><header><h2>${e(o.judul)}</h2><p>${e(o.ringkasan)}</p></header><section>${tgl(o.tanggal,{day:'numeric',month:'long',year:'numeric'})||'Tanggal publikasi belum diisi'}<img src="${e(gbr(o))}" alt=""><div class="isi">${o.isi}</div></section></div>`)},
  'tambah-baris'(b){const f=[...Object.values(TAB).flatMap(t=>t[1]),...M.unit.f].find(f=>f.k===b.dataset.k),l=$('#x-'+f.k);l.insertAdjacentHTML('beforeend',baris(f,f.t==='daftar'?'':{}));$('input',l.lastElementChild).focus()},kurang(b){b.parentElement.remove()},
  gaya(b){const el=$('.isi',b.closest('.edt'));el.focus();b.dataset.c==='h2'?document.execCommand('formatBlock',false,document.queryCommandValue('formatBlock')==='h2'?'p':'h2'):document.execCommand(b.dataset.c)},
@@ -130,7 +134,7 @@ async function api(p,isi,cara){
  if(r.ok)return r.json();
  if(r.status===401)throw new Error('Kunci akses salah atau sudah kedaluwarsa. Buat kunci baru, lalu masuk lagi.');
  if(r.status===403||r.status===404)throw new Error(`Kunci akses ini belum boleh mengubah repo ${REPO}. Pastikan repo itu dipilih dan izin Contents diatur ke Read and write.`);
- if(r.status===409||r.status===422)throw new Error('Repo baru saja berubah. Tekan Terbitkan sekali lagi.');
+ if(r.status===409||r.status===422)throw new Error('Repo baru saja berubah. Tekan Coba terbitkan lagi.');
  throw new Error(`GitHub sedang bermasalah (kode ${r.status}). Coba lagi nanti.`)}
 const teks=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt()));
 const pohon=async()=>{const h=(await api(`/git/ref/heads/${CABANG}`)).object.sha,c=await api(`/git/commits/${h}`),t=await api(`/git/trees/${c.tree.sha}?recursive=1`);return{h,t:c.tree.sha,isi:t.tree}};
@@ -139,7 +143,7 @@ async function terbitkan(){
  const p=await pohon(),ada=n=>p.isi.find(x=>x.path===n);
  if(ada('data.json').sha!==basis)throw new Error('Isi situs sudah diubah dari tempat lain. Tekan Buang untuk memuat isi terbaru, lalu ulangi perubahan Anda.');
  const S2=structuredClone(D),tulis=[],pakai=new Set(),blob=async(content,encoding)=>(await api('/git/blobs',{content,encoding})).sha;
- const pos=[...['artikel','unit','galeri'].flatMap(k=>S2[k].map(o=>[o,'foto',k])),...['logo','hero_foto','profil_foto'].map(k=>[S2.set,k,k])];let n=0;
+ const pos=[...['artikel','unit','galeri'].flatMap(k=>S2[k].map(o=>[o,'foto',k,o.foto])),...['logo','hero_foto','profil_foto'].map(k=>[S2.set,k,k,S2.set[k]])];let n=0;
  for(const[o,k,j]of pos){if(o[k]?.startsWith('data:')){const[a,b]=o[k].split(','),nm=`foto/${j.replace('_','-')}-${Date.now().toString(36)}${n++}.${a.includes('png')?'png':'jpg'}`;tulis.push({path:nm,mode:'100644',type:'blob',sha:await blob(b,'base64')});o[k]=nm}if(o[k])pakai.add(o[k])}
  for(const x of p.isi)if(x.type==='blob'&&x.path.startsWith('foto/')&&!pakai.has(x.path))tulis.push({path:x.path,mode:'100644',type:'blob',sha:null});
  const dt=await blob(JSON.stringify(S2,null,1),'utf-8');tulis.push({path:'data.json',mode:'100644',type:'blob',sha:dt});
@@ -147,10 +151,10 @@ async function terbitkan(){
  if(bagian.test(ix))tulis.push({path:'index.html',mode:'100644',type:'blob',sha:await blob(ix.replace(bagian,()=>meta(S2.set)),'utf-8')});
  const t=await api('/git/trees',{base_tree:p.t,tree:tulis}),c=await api('/git/commits',{message:'Perbarui isi situs lewat panel admin',tree:t.sha,parents:[p.h]});
  await api(`/git/refs/heads/${CABANG}`,{sha:c.sha,force:false},'PATCH');
- /* Foto baru belum ada di situs sampai Pages selesai, jadi tampilkan dari ingatan dulu. */
- for(const[o,k,j]of pos){const a=j===k?D.set:D[j].find(x=>x.id===o.id);if(a[k]?.startsWith('data:'))baruFoto[o[k]]=a[k]}
- D=S2;basis=dt}
-const kunciLayar=v=>{$('.rangka').inert=v};
+ /* Hanya jalur foto yang diganti, supaya perubahan yang dibuat selama menerbitkan tidak hilang.
+    Foto baru belum ada di situs sampai Pages selesai, jadi tampilkan dari ingatan dulu. */
+ for(const[o,k,j,asli]of pos){if(!asli?.startsWith('data:'))continue;baruFoto[o[k]]=asli;const a=j===k?D.set:D[j].find(x=>x.id===o.id);if(a?.[k]===asli)a[k]=o[k]}
+ basis=dt}
 /** Mengecilkan foto di perangkat supaya situs tetap ringan. */
 async function kecilkan(f,logo){const b=await createImageBitmap(f),s=Math.min(1,(logo?512:2000)/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);const x=c.getContext('2d');if(!logo){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(b,0,0,c.width,c.height);return logo?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.84)}
 async function masuk(k){kunci=k;await muat();await api('/git/blobs',{content:'cek izin tulis',encoding:'utf-8'});sessionStorage.setItem('kunci-al-falah',k);$('#masuk').hidden=true;$('#panel').hidden=false;gambar()}
