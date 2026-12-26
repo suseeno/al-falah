@@ -84,17 +84,19 @@ export function pasangAnimasi(akar = document) {
     // Hero: layar lebar melewati gerbang menuju halaman sekolah
     const hero = akar.querySelector('[data-hero]');
     if (hero) {
-        const [latar, selasar, gelap, teks] = ['latar', 'selasar', 'gelap', 'teks'].map((n) => hero.querySelector(`[data-hero-${n}]`));
+        const [latar, selasar, gelap, teks] = ['latar', 'selasar', 'gelap', 'teks'].map((n) => gsap.utils.toArray(`[data-hero-${n}]`, hero));
         mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px)', () => {
             const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hero, start: 'top top', end: '+=110%', pin: true, scrub: 0.8, anticipatePin: 1 } });
             tl.to(teks, { yPercent: -35, autoAlpha: 0, duration: 0.4 }, 0).to(gelap, { autoAlpha: 0, duration: 0.7 }, 0.1);
-            if (selasar) tl.to(selasar, { scale: 4.2, duration: 1, ease: 'power1.in' }, 0).to(selasar, { autoAlpha: 0, duration: 0.2 }, 0.8);
+            const kendali = hero.querySelector('[data-kendali]');
+            if (kendali) tl.to(kendali, { autoAlpha: 0, duration: 0.2 }, 0);
+            if (selasar.length) tl.to(selasar, { scale: 4.2, duration: 1, ease: 'power1.in' }, 0).to(selasar, { autoAlpha: 0, duration: 0.2 }, 0.8);
             tl.fromTo(latar, { scale: 1 }, { scale: 1.22, duration: 1 }, 0);
         });
         mm.add('(prefers-reduced-motion: no-preference) and (max-width: 1023px)', () => {
             const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
             gsap.to(latar, { yPercent: 14, ease: 'none', scrollTrigger: st });
-            if (selasar) gsap.to(selasar, { scale: 1.35, ease: 'none', scrollTrigger: { ...st } });
+            if (selasar.length) gsap.to(selasar, { scale: 1.35, ease: 'none', scrollTrigger: { ...st } });
             gsap.to(teks, { yPercent: 18, opacity: 0.2, ease: 'none', scrollTrigger: { ...st } });
         });
     }

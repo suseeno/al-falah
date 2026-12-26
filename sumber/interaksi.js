@@ -13,8 +13,9 @@ export function pasangKepala(gulir) {
     };
     const segarkan = () => {
         kepala.classList.toggle('padat', scrollY > 24 || kepala.classList.contains('buka'));
-        let kini = null;
+        let kini = kepala.dataset.halaman || null;
         for (const a of $$('[data-bagian]', kepala)) {
+            if (kepala.dataset.halaman) break;
             const el = document.getElementById(a.dataset.bagian);
             if (el && el.getBoundingClientRect().top <= innerHeight * 0.35) kini = a.dataset.bagian;
         }

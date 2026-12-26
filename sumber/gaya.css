@@ -68,3 +68,15 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Banner berganti */
+.slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
+.slide.aktif { opacity: 1; visibility: visible; z-index: 1; }
+.slide .naik { transform: translateY(28px); transition: transform 0.6s ease; }
+.slide.aktif .naik { transform: none; transition: transform 1.1s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.titik { display: grid; place-items: center; width: 2.25rem; height: 2.75rem; }
+.titik span { position: relative; overflow: hidden; width: 1.5rem; height: 4px; border-radius: 2px; background: #ffffff59; }
+.titik[aria-current] span::after { content: ""; position: absolute; inset: 0; background: var(--color-gold); transform-origin: left; }
+.berjalan .titik[aria-current] span::after { animation: isi-titik 7s linear; }
+@keyframes isi-titik { from { transform: scaleX(0); } }
+[data-banner].berjalan .ikon-main, [data-banner]:not(.berjalan) .ikon-jeda { display: none; }

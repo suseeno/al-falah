@@ -1,6 +1,7 @@
 import './gaya.css';
 import { buatGulir, pasangAnimasi } from './animasi.js';
 import { pasangIsi, pasangKepala } from './interaksi.js';
+import { pasangBanner } from './banner.js';
 import * as T from './templat.js';
 
 const isi = document.getElementById('isi');
@@ -36,30 +37,34 @@ async function mulai() {
     isi.insertAdjacentHTML('afterend', T.kaki(d));
     const gulir = buatGulir();
     pasangKepala(gulir);
-    let kini = null, lepas = () => {};
+    let kini = null, lepas = () => {}, lepasBanner = () => {};
 
     const tampil = () => {
         const h = decodeURIComponent(location.hash.slice(1));
         if (h === 'isi') return;
         const a = h.startsWith('artikel-') && T.terbit(d).find((x) => `artikel-${x.slug}` === h);
         const u = h.startsWith('unit-') && d.unit.find((x) => x.tampil && `unit-${x.slug}` === h);
-        const lain = { 'profil-lengkap': T.profil, 'semua-berita': T.berita, pendaftaran: T.pendaftaran }[h];
+        const [lain, menu, nama] = { 'profil-lengkap': [T.profil, 'profil', 'Profil Yayasan'], 'halaman-pendidikan': [T.pendidikan, 'pendidikan', 'Pendidikan'], 'halaman-galeri': [T.galeri, 'galeri', 'Galeri'], 'semua-berita': [T.berita, 'berita', 'Berita dan Artikel'], 'halaman-kontak': [T.kontak, 'kontak', 'Kontak'], pendaftaran: [T.pendaftaran, '-', 'Informasi Pendaftaran'] }[h] ?? [];
         const hal = a || u || lain ? h : 'beranda';
         const ke = (langsung) => { const el = document.getElementById(h); if (el) gulir.ke(el, langsung); };
         if (hal === kini) return ke(false);
         lepas();
+        lepasBanner();
         isi.innerHTML = a ? T.artikel(d, a) : u ? T.unit(d, u) : lain ? lain(d) : T.beranda(d);
         kini = hal;
         isi.removeAttribute('style');
-        document.title = hal === 'beranda' ? `${d.set.nama} | Pendidikan Berkarakter Islami` : `${isi.querySelector('h1').textContent} | ${d.set.nama}`;
+        document.title = hal === 'beranda' ? `${d.set.nama} | Pendidikan Berkarakter Islami` : `${nama ?? isi.querySelector('h1').textContent} | ${d.set.nama}`;
         pasangIsi(gulir);
         pasangForm(d.set);
+        document.getElementById('kepala').dataset.halaman = a ? 'berita' : u ? 'pendidikan' : (menu ?? '');
+        lepasBanner = pasangBanner(gulir.gerak);
         lepas = pasangAnimasi();
         gulir.ukurUlang();
         gulir.ke(0, true);
         dispatchEvent(new Event('scroll'));
         if (hal === 'beranda' && h && h !== 'beranda') requestAnimationFrame(() => ke(true));
     };
+    document.addEventListener('click', (ev) => { const l = ev.target.closest('a[href^="#"]'); if (l && l.hash === location.hash && !document.getElementById(l.hash.slice(1))) gulir.ke(0); });
     addEventListener('hashchange', tampil);
     addEventListener('popstate', tampil);
     tampil();
