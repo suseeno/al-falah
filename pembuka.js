@@ -40,7 +40,7 @@
     // Logo dari panel admin. Selama belum ada, ornamen bintang yang tampil.
     let logoSiap = false;
     window.dataSitus.then((r) => r.clone().json()).then(({ set }) => {
-        if (!set.logo) return;
+        if (!/^foto\/[a-z0-9._-]+$/i.test(set.logo || '')) return;
         const g = new Image();
         g.src = set.logo;
         g.alt = '';

@@ -1,4 +1,5 @@
 import './gaya.css';
+import { amankan } from '../bersama.js';
 import { buatGulir, pasangAnimasi } from './animasi.js';
 import { pasangIsi, pasangKepala } from './interaksi.js';
 import { pasangBanner } from './banner.js';
@@ -33,7 +34,7 @@ function pasangForm(s) {
 async function mulai() {
     const r = await (window.dataSitus ?? fetch('data.json', { cache: 'no-cache' }));
     if (!r.ok) throw new Error(r.status);
-    const d = await r.json();
+    const d = amankan(await r.json());
     isi.insertAdjacentHTML('beforebegin', T.kepala(d));
     isi.insertAdjacentHTML('afterend', T.kaki(d));
     const gulir = buatGulir();

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Admin Al-Falah</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="../favicon.svg">
 <style>@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(inter-400.woff2)}@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(inter-600.woff2)}@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(poppins-600.woff2)}
@@ -66,11 +66,11 @@ dialog{border:0;border-radius:14px;padding:0;width:min(720px,94vw);max-height:90
 <li>Di <b>Repository access</b>, pilih <b>Only select repositories</b>, lalu pilih <b>al-falah</b> saja.</li>
 <li>Di <b>Permissions</b>, pastikan <b>Contents</b> berisi <b>Read and write</b>.</li>
 <li>Tekan <b>Generate token</b>, salin kuncinya, lalu tempel di atas.</li></ol>
-<p class="cat">Kunci ini setara kata sandi. Jangan kirim ke siapa pun. Panel hanya memakainya untuk GitHub dan melupakannya saat tab ditutup.</p></details></div></div>
+<p class="cat">Kunci ini setara kata sandi. Jangan kirim ke siapa pun. Panel hanya memakainya untuk GitHub, melupakannya saat tab ditutup, dan keluar otomatis setelah 20 menit tidak dipakai.</p></details></div></div>
 <div id="panel" hidden><div class="atas"><button class="mn" data-a="menu" aria-label="Buka menu" aria-expanded="false"><svg class="i"><use href="#i-bars-3"/></svg></button>
 <a class="merek" href="#dasbor"><img src="../favicon.svg" alt=""><span>Admin Al-Falah</span></a>
 <div class="cari"><input class="in" id="cari-semua" style="margin:0" type="search" placeholder="Cari" aria-label="Cari di semua konten" autocomplete="off"><div class="hasil" hidden></div></div>
 <button class="tb" id="buang" data-a="buang" hidden>Buang</button><button class="tb u" id="terbit" data-a="terbit" disabled>Sudah terbit</button><button class="tb" data-a="keluar">Keluar</button></div>
 <div class="rangka"><nav class="sisi" aria-label="Menu admin"></nav><main id="utama" tabindex="-1" style="outline:0"></main></div></div>
 <dialog></dialog><div id="kabar" role="status"></div>
-<script type="module" src="admin.js?v=3"></script></body></html>
+<script type="module" src="admin.js?v=13"></script></body></html>

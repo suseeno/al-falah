@@ -9,7 +9,7 @@ export function saring(html) {
     for (const el of [...dok.body.querySelectorAll('*')]) {
         if (['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'SVG', 'svg', 'TEMPLATE', 'MATH', 'math'].includes(el.tagName)) { el.remove(); continue; }
         if (!TAG.has(el.tagName)) { el.replaceWith(...el.childNodes); continue; }
-        for (const a of [...el.attributes]) if (!(el.tagName === 'A' && a.name === 'href' && /^(https?:|mailto:)/i.test(a.value))) a.remove();
+        for (const a of [...el.attributes]) if (!(el.tagName === 'A' && a.name === 'href' && /^(https?:|mailto:)/i.test(a.value))) el.removeAttribute(a.name);
     }
     return dok.body.innerHTML;
 }
@@ -54,4 +54,41 @@ export function bannerAwal({ set: s }) {
         ['Pendaftaran', 'Informasi Pendaftaran', `Jadwal, persyaratan, biaya, dan cara mendaftar di ${s.nama}.`, 'toga', 'Hubungi Kami', kontak],
         ['Pendaftaran', 'Langkah awal untuk masa depan anak', 'Temukan jenjang yang sesuai dengan usia dan kebutuhannya.', 'balok', 'Lihat Unit Pendidikan', unit],
     ].map(([halaman, judul, isi, ilustrasi, tombol, tautan, foto = ''], i) => ({ id: 1001 + i, halaman, judul, isi, ilustrasi, tombol, tautan, foto, tampil: true }));
+}
+
+const BERKAS = /^(foto|ilustrasi)\/[a-z0-9._-]+\.(jpe?g|png|webp|svg)$/i;
+const JENIS = { teks: 'string', ya: 'boolean' };
+
+/**
+ * Merapikan data.json sebelum dipakai: alamat gambar hanya dari folder sendiri, tautan hanya
+ * yang aman, dan nomor urut selalu angka. Dipakai situs dan panel admin.
+ */
+export function amankan(d) {
+    const foto = (f) => (typeof f === 'string' && BERKAS.test(f) ? f : '');
+    const kata = (k) => (typeof k === 'string' && /^[a-z0-9-]{1,120}$/.test(k) ? k : '');
+    for (const k of ['banner', 'artikel', 'unit', 'keunggulan', 'galeri', 'kategori', 'testimoni']) {
+        if (k === 'banner' && d[k] === undefined) continue;
+        d[k] = (Array.isArray(d[k]) ? d[k] : []).filter((x) => x && typeof x === 'object');
+        d[k].forEach((x, i) => {
+            x.id = Number.isSafeInteger(x.id) ? x.id : 900000 + i;
+            for (const [n, v] of Object.entries(x)) if (n !== 'id' && n !== 'rincian' && typeof v !== JENIS.teks && typeof v !== JENIS.ya) x[n] = '';
+            if ('foto' in x) x.foto = foto(x.foto);
+            if ('ilustrasi' in x) x.ilustrasi = kata(x.ilustrasi) || 'gedung';
+            if ('slug' in x) x.slug = kata(x.slug) || `halaman-${x.id}`;
+            if ('ikon' in x) x.ikon = kata(x.ikon) || 'star';
+            if ('tautan' in x) x.tautan = /^#[a-z0-9-]*$/.test(x.tautan) ? x.tautan : '';
+            if ('rincian' in x) x.rincian = (Array.isArray(x.rincian) ? x.rincian : []).map((r) => ({ label: String(r?.label ?? ''), isi: String(r?.isi ?? '') }));
+        });
+    }
+    const s = (d.set = d.set && typeof d.set === 'object' ? d.set : {});
+    for (const [k, v] of Object.entries(s)) if (v && typeof v === 'object' && !['misi', 'nilai'].includes(k)) s[k] = '';
+    s.nama = String(s.nama || 'Yayasan Perguruan Al-Falah');
+    s.misi = (Array.isArray(s.misi) ? s.misi : []).map((m) => String(m ?? ''));
+    s.nilai = (Array.isArray(s.nilai) ? s.nilai : []).map((n) => ({ nama: String(n?.nama ?? ''), isi: String(n?.isi ?? '') }));
+    for (const k of ['logo', 'hero_foto', 'profil_foto']) s[k] = foto(s[k]);
+    for (const k of ['instagram', 'facebook', 'youtube']) s[k] = /^https:\/\/[^\s"'<>]+$/i.test(s[k] || '') ? s[k] : '';
+    s.whatsapp = String(s.whatsapp ?? '').replace(/\D/g, '');
+    s.email = /^[^\s@"'<>?&]+@[^\s@"'<>?&]+$/.test(s.email || '') ? s.email : '';
+    s.peta_embed = /^https:\/\/www\.google\.com\/maps\/embed\?[^\s"'<>]+$/.test(s.peta_embed || '') ? s.peta_embed : '';
+    return d;
 }

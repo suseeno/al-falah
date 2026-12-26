@@ -1,5 +1,12 @@
 /** Panel admin: isi situs disimpan sebagai data.json di repo GitHub lewat API resmi GitHub. */
-import { e, saring, meta, HALAMAN, bannerAwal } from '../bersama.js?v=3';
+import { e, saring, meta, HALAMAN, bannerAwal, amankan } from '../bersama.js?v=13';
+
+// Tolak bila halaman ini ditempelkan di dalam situs lain (clickjacking).
+if (window.top !== window.self) {
+    document.documentElement.textContent = 'Panel admin tidak bisa dibuka di dalam situs lain.';
+    throw new Error('Panel dibuka di dalam bingkai');
+}
+
 
 const S={"ikon": {"heart": "Hati", "academic-cap": "Topi toga", "sun": "Matahari", "trophy": "Piala", "moon": "Bulan sabit", "book-open": "Buku", "shield-check": "Perisai", "light-bulb": "Lampu ide", "users": "Orang", "star": "Bintang", "home-modern": "Gedung", "globe-asia-australia": "Bola dunia"}, "ilustrasi": {"gedung": "Gedung sekolah", "kelas": "Ruang kelas", "quran": "Al-Qur'an", "lapangan": "Lapangan", "piala": "Piala", "acara": "Panggung acara", "balok": "Balok mainan", "buku": "Buku dan globe", "sains": "Alat sains", "toga": "Topi toga", "perpustakaan": "Perpustakaan", "taman": "Taman"}},$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ik=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
@@ -139,7 +146,7 @@ async function api(p,isi,cara){
  throw new Error(`GitHub sedang bermasalah (kode ${r.status}). Coba lagi nanti.`)}
 const teks=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt()));
 const pohon=async()=>{const h=(await api(`/git/ref/heads/${CABANG}`)).object.sha,c=await api(`/git/commits/${h}`),t=await api(`/git/trees/${c.tree.sha}?recursive=1`);return{h,t:c.tree.sha,isi:t.tree}};
-async function muat(){const p=await pohon(),f=p.isi.find(x=>x.path==='data.json');basis=f.sha;D=JSON.parse(teks((await api(`/git/blobs/${f.sha}`)).content));D.banner??=bannerAwal(D);ubahTanda(false)}
+async function muat(){const p=await pohon(),f=p.isi.find(x=>x.path==='data.json');basis=f.sha;D=amankan(JSON.parse(teks((await api(`/git/blobs/${f.sha}`)).content)));D.banner??=bannerAwal(D);ubahTanda(false)}
 async function terbitkan(){
  const p=await pohon(),ada=n=>p.isi.find(x=>x.path===n);
  if(ada('data.json').sha!==basis)throw new Error('Isi situs sudah diubah dari tempat lain. Tekan Buang untuk memuat isi terbaru, lalu ulangi perubahan Anda.');
@@ -159,6 +166,11 @@ async function terbitkan(){
 /** Mengecilkan foto di perangkat supaya situs tetap ringan. */
 async function kecilkan(f,logo){const b=await createImageBitmap(f),s=Math.min(1,(logo?512:2000)/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);const x=c.getContext('2d');if(!logo){x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(b,0,0,c.width,c.height);return logo?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.84)}
 async function masuk(k){kunci=k;await muat();await api('/git/blobs',{content:'cek izin tulis',encoding:'utf-8'});sessionStorage.setItem('kunci-al-falah',k);$('#masuk').hidden=true;$('#panel').hidden=false;gambar()}
-$('#masuk form').addEventListener('submit',async ev=>{ev.preventDefault();const i=$('#kunci'),s=$('#galat-masuk'),b=$('#masuk button');s.textContent='';if(!i.value.trim()){s.textContent='Tempel kunci akses GitHub Anda.';i.focus();return}
- b.disabled=true;b.textContent='Memeriksa…';try{await masuk(i.value.trim());i.value=''}catch(x){s.textContent=x.message;i.focus()}b.disabled=false;b.textContent='Masuk'});
+$('#masuk form').addEventListener('submit',async ev=>{ev.preventDefault();const i=$('#kunci'),s=$('#galat-masuk'),b=$('#masuk button');s.textContent='';const kk=i.value.trim();if(!kk){s.textContent='Tempel kunci akses GitHub Anda.';i.focus();return}
+ if(/^gh[a-z]_/.test(kk)){s.textContent='Kunci jenis lama (classic) ditolak karena bisa membuka semua repo Anda. Hapus kunci itu di GitHub, lalu buat fine-grained token lewat langkah di bawah.';i.value='';i.focus();return}
+ b.disabled=true;b.textContent='Memeriksa…';try{await masuk(kk);i.value=''}catch(x){s.textContent=x.message;i.focus()}b.disabled=false;b.textContent='Masuk'});
+/* Keluar otomatis setelah 20 menit tanpa kegiatan, supaya panel tidak tertinggal terbuka. */
+let terakhir=Date.now();for(const n of['pointerdown','keydown','scroll'])addEventListener(n,()=>{terakhir=Date.now()},{passive:true,capture:true});
+setInterval(()=>{if(kunci&&!sibuk&&Date.now()-terakhir>12e5){berubah=false;kunci='';sessionStorage.removeItem('kunci-al-falah');sessionStorage.setItem('pesan-al-falah','Anda keluar otomatis karena panel tidak dipakai selama 20 menit.');location.reload()}},15e3);
+const pesanMasuk=sessionStorage.getItem('pesan-al-falah');if(pesanMasuk){$('#galat-masuk').textContent=pesanMasuk;sessionStorage.removeItem('pesan-al-falah')}
 const simpanan=sessionStorage.getItem('kunci-al-falah');if(simpanan)masuk(simpanan).catch(x=>{sessionStorage.removeItem('kunci-al-falah');$('#galat-masuk').textContent=x.message});
