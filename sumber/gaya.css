@@ -124,6 +124,39 @@ html.lenis, html.lenis body { height: auto; }
     [data-form] :is(input, select, textarea):hover { translate: 0 -2px; border-color: var(--color-forest); box-shadow: 0 10px 20px -14px #0b3d2e99; }
 }
 
+/* Hover: cahaya emas mengikuti kursor, kata pada judul, dan baris daftar */
+@media (hover: hover) and (pointer: fine) {
+    [data-kelompok] > article, [data-form], [data-rel], #keunggulan dl > div, aside { position: relative; }
+    :is([data-kelompok] > article, [data-foto], [data-form], [data-buka], #kontak .min-h-80, #keunggulan dl > div, main .bg-mint[data-muncul], aside)::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s; background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), #d4af3747, transparent 72%); box-shadow: inset 0 0 0 2px #d4af37; }
+    .menyala::after { opacity: 1 !important; }
+    #pendidikan [data-kelompok] > article::after, #keunggulan dl[data-kelompok] > div::after { inset: -1rem; border-radius: 1.5rem; }
+    [data-buka]::after { border-radius: inherit; }
+
+    .kata { display: inline-block; transition: color 0.25s, translate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .kata:hover { color: #9a7412; translate: 0 -0.09em; transition-duration: 0.08s; }
+    :is(.text-white, .bg-forest, .bg-forest-deep) .kata:hover { color: var(--color-gold); }
+
+    main p, main dd, main blockquote, main h3 { transition: color 0.25s; }
+    main p.text-muted:hover, main dd.text-muted:hover, blockquote:hover { color: var(--color-forest); }
+    main :is(.text-white, .bg-forest) p:hover { color: #fff; }
+    :is(article, li, figure, div):hover > h3.text-forest, li:hover h3, article:hover h3, figure:hover figcaption span:first-child { color: #8a6810; }
+
+    ul[data-kelompok] > li, [data-butir] h3 button, #kontak dl > div, main dl.border-t > div { position: relative; }
+    :is(ul[data-kelompok] > li, [data-butir] h3 button, #kontak dl > div, main dl.border-t > div)::before { content: ""; position: absolute; inset: 0 -0.9rem; z-index: -1; border-radius: 0.9rem; background: #d4af371f; opacity: 0; scale: 0.96 1; transition: opacity 0.25s, scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    :is(ul[data-kelompok] > li, #kontak dl > div, main dl.border-t > div):hover::before, [data-butir] h3 button:hover::before { opacity: 1; scale: 1; }
+    ul[data-kelompok], [data-akordeon], #kontak dl, main dl.border-t { isolation: isolate; }
+
+    #keunggulan dl > div dd span { display: inline-block; transition: scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.3s; transform-origin: left bottom; }
+    #keunggulan dl > div:hover dd span { scale: 1.1; color: var(--color-gold); }
+    #kepala nav a:not(.rounded-full):hover { color: #b8902a; }
+    #kepala:not(.padat) nav a:not(.rounded-full):hover { color: var(--color-gold-soft); }
+    footer p, footer li { transition: color 0.25s; }
+    footer p:hover, footer li:hover { color: #fff; }
+    footer li a:hover { color: var(--color-gold); }
+    section > svg[data-putar], .wadah svg[data-putar] { transition: scale 0.6s; }
+    [data-saring]:not([aria-pressed="true"]):hover { background: var(--color-gold-soft); }
+}
+
 /* Pembuka: nama yayasan dan gerbang 3D */
 .ada-pembuka { overflow: hidden; }
 #pembuka { position: fixed; inset: 0; z-index: 80; color: #fff; overflow: hidden; cursor: pointer; background: radial-gradient(ellipse 70% 60% at 50% 40%, #0d4231, var(--color-forest-deep) 75%); }

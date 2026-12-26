@@ -1,5 +1,7 @@
 /** Gerakan saat kursor diarahkan: kartu miring, tombol tertarik kursor, dan lingkaran penanda. Hanya untuk perangkat bermouse. */
 const KARTU = '[data-kelompok] > article, [data-foto]';
+/** Bidang yang menyala mengikuti posisi kursor. */
+const SOROT = '[data-kelompok] > article, [data-foto], [data-form], [data-rel], [data-buka], #kontak .min-h-80, #keunggulan dl > div, main .rounded-br-\\[7rem\\].bg-mint, aside';
 const TOMBOL = 'a.rounded-full, button.rounded-full, #tombol-wa';
 const TAUTAN = 'a, button, select, label, summary';
 
@@ -36,7 +38,7 @@ export function pasangKursor() {
     cincin.setAttribute('aria-hidden', 'true');
     cincin.innerHTML = '<span>Tarik</span>';
     document.body.append(cincin);
-    let cx = 0, cy = 0, jalan = false;
+    let cx = 0, cy = 0, jalan = false, sorot = null;
     const ikut = () => {
         cx += (x - cx) * 0.24;
         cy += (y - cy) * 0.24;
@@ -48,6 +50,9 @@ export function pasangKursor() {
         if (e.pointerType !== 'mouse') return;
         x = e.clientX; y = e.clientY;
         if (!cincin.classList.contains('ada')) { cx = x; cy = y; }
+        const s = e.target.closest(SOROT);
+        if (s !== sorot) { sorot?.classList.remove('menyala'); sorot = s; s?.classList.add('menyala'); }
+        if (s) { const k = s.getBoundingClientRect(); s.style.setProperty('--sx', `${x - k.left}px`); s.style.setProperty('--sy', `${y - k.top}px`); }
         const isian = e.target.closest('input, textarea, select, dialog, iframe'), tautan = e.target.closest(TAUTAN);
         cincin.classList.toggle('ada', !isian);
         cincin.classList.toggle('besar', !!tautan);
@@ -55,7 +60,7 @@ export function pasangKursor() {
         bingkai ||= requestAnimationFrame(gerak);
         if (!jalan) { jalan = true; requestAnimationFrame(ikut); }
     }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { cincin.classList.remove('ada'); lepas(); });
+    document.documentElement.addEventListener('pointerleave', () => { cincin.classList.remove('ada'); lepas(); sorot?.classList.remove('menyala'); sorot = null; });
     document.addEventListener('pointerdown', () => cincin.classList.add('tekan'));
     for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, () => cincin.classList.remove('tekan'));
 }

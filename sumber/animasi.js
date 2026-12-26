@@ -36,10 +36,11 @@ export function pasangAnimasi(akar = document) {
         // Judul naik baris demi baris
         q('[data-judul]').forEach((el) => {
             SplitText.create(el, {
-                type: 'lines', mask: 'lines', autoSplit: true,
+                type: 'lines,words', mask: 'lines', autoSplit: true, wordsClass: 'kata',
                 onSplit: (s) => {
                     gsap.set(el, { visibility: 'visible' });
-                    return gsap.from(s.lines, { yPercent: 105, duration: 0.8, stagger: 0.07, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+                    // Setelah tampil, topeng baris dilepas supaya kata boleh terangkat saat disorot.
+                    return gsap.from(s.lines, { onComplete: () => s.masks.forEach((m) => { m.style.overflow = 'visible'; }), yPercent: 105, duration: 0.8, stagger: 0.07, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
                 },
             });
         });
