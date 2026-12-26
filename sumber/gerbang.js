@@ -1,11 +1,12 @@
 /** Gerbang 3D untuk pembuka. Bagian tengahnya tembus ke halaman, jadi saat pintu terbuka beranda langsung terlihat. */
 import {
-    ACESFilmicToneMapping, BoxGeometry, CanvasTexture, Color, DirectionalLight, ExtrudeGeometry, Group, HemisphereLight, LatheGeometry, Mesh,
+    ACESFilmicToneMapping, BoxGeometry, CanvasTexture, Color, DirectionalLight, ExtrudeGeometry, Group, HemisphereLight, Mesh,
     MeshStandardMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PointLight, RepeatWrapping, Scene, Shape,
-    ShapeGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, Vector2, WebGLRenderer,
+    ShapeGeometry, SphereGeometry, SRGBColorSpace, TorusGeometry, WebGLRenderer,
 } from 'three';
 
-const L = 1.3, BAHU = 2.25, PUNCAK = 3.95; // setengah lebar, tinggi bahu, dan puncak lengkung pintu
+const BAHU = 2.25, PUNCAK = 3.95, TEPI = 0.24; // tinggi bahu, puncak kubah, dan tebal kusen
+let L = 1.3; // setengah lebar pintu, dihitung dari bentuk layar
 const mulus = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * t * (t * (t * 6 - 15) + 10); };
 const antara = (a, b, t) => a + (b - a) * t;
 
@@ -27,12 +28,6 @@ function daun(i = 0) {
     return s;
 }
 const persegi = (x1, y1, x2, y2, S = Shape) => { const s = new S(); s.moveTo(x1, y1); s.lineTo(x2, y1); s.lineTo(x2, y2); s.lineTo(x1, y2); s.closePath(); return s; };
-/** Batang pilar beralur, lebar penampang `r`. */
-function alur(r) {
-    const s = new Shape(), n = 18;
-    for (let i = 0; i <= n * 8; i++) { const a = (i / (n * 8)) * Math.PI * 2, j = r - Math.abs(Math.sin((a * n) / 2)) ** 0.7 * 0.028; s[i ? 'lineTo' : 'moveTo'](j * Math.cos(a), j * Math.sin(a)); }
-    return s;
-}
 /** Pola bintang untuk warna dan ukiran timbul. */
 function pola(dasar, garis, tebal) {
     const c = document.createElement('canvas'); c.width = c.height = 256;
@@ -52,6 +47,10 @@ function pola(dasar, garis, tebal) {
 }
 
 export function buatGerbang(kanvas) {
+    // Kubah dan pintu dibentuk sesuai layar supaya memenuhinya tanpa terlihat ditarik.
+    const TINGGI = PUNCAK + TEPI * 1.35;
+    L = Math.min(3.6, Math.max(0.95, (TINGGI * innerWidth) / innerHeight / 2 - TEPI));
+
     const gambar = new WebGLRenderer({ canvas: kanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
     gambar.setClearColor(0x000000, 0);
     gambar.toneMapping = ACESFilmicToneMapping;
@@ -63,7 +62,7 @@ export function buatGerbang(kanvas) {
     const warna = pola('#ffffff', '#cdb887', 5), timbul = pola('#808080', '#ffffff', 12);
     warna.colorSpace = SRGBColorSpace;
     const bahan = (color, lain = {}) => new MeshStandardMaterial({ color, roughness: 0.62, metalness: 0.05, ...lain });
-    const batu = bahan('#cfc3a2', { map: warna, bumpMap: timbul, bumpScale: 2.2, roughness: 0.8 }), batuPolos = bahan('#d8ceb2', { roughness: 0.7 });
+    const batu = bahan('#cfc3a2', { map: warna, bumpMap: timbul, bumpScale: 2.2, roughness: 0.8 });
     const pintu = bahan('#0b3f2f', { roughness: 0.5 }), ukir = bahan('#0a3728', { map: warna, bumpMap: timbul, bumpScale: 3 });
     const emas = bahan('#c99a2e', { metalness: 0.5, roughness: 0.32, emissive: new Color('#4a3305'), emissiveIntensity: 0.5 });
 
@@ -79,23 +78,9 @@ export function buatGerbang(kanvas) {
     latar.castShadow = false;
 
     adegan.add(gerbang);
-    // Kusen lengkung
-    taruh(gerbang, cincin(0.2, 0.01, 0.34), batu);
-    taruh(gerbang, cincin(0.13, 0.07, 0.4), emas);
-    // Dua pilar beralur
-    const putar = (titik) => new LatheGeometry(titik.map(([r, y]) => new Vector2(r, y)), 48);
-    for (const s of [-1, 1]) {
-        const x = s * 1.92, z = 0.36;
-        kotak(gerbang, 0.84, 0.2, 0.84, batuPolos, x, 0.1, z);
-        taruh(gerbang, putar([[0, 0.2], [0.38, 0.2], [0.41, 0.26], [0.38, 0.33], [0.33, 0.37], [0.34, 0.42], [0.3, 0.48], [0.27, 0.5]]), batuPolos, x, 0, z);
-        taruh(gerbang, putar([[0.27, 0.48], [0.32, 0.5], [0.32, 0.56], [0.27, 0.58]]), emas, x, 0, z);
-        const batang = taruh(gerbang, new ExtrudeGeometry(alur(0.27), { depth: 3.36, bevelEnabled: false }), batuPolos, x, 0.55, z);
-        batang.rotation.x = -Math.PI / 2;
-        taruh(gerbang, putar([[0.27, 3.86], [0.33, 3.88], [0.33, 3.95], [0.27, 3.97]]), emas, x, 0, z);
-        taruh(gerbang, putar([[0.26, 3.95], [0.27, 4.05], [0.33, 4.18], [0.43, 4.27], [0.43, 4.31], [0, 4.31]]), batuPolos, x, 0, z);
-        kotak(gerbang, 0.94, 0.07, 0.94, emas, x, 4.345, z);
-        kotak(gerbang, 0.9, 0.17, 0.9, batuPolos, x, 4.46, z);
-    }
+    // Kusen kubah
+    taruh(gerbang, cincin(TEPI, 0.01, 0.34), batu);
+    taruh(gerbang, cincin(TEPI * 0.62, TEPI * 0.34, 0.41), emas);
     const lantai = taruh(adegan, new PlaneGeometry(120, 60), bahan('#062a1f', { roughness: 0.7 }), 0, 0, 30);
     lantai.rotation.x = -Math.PI / 2;
 
@@ -107,14 +92,18 @@ export function buatGerbang(kanvas) {
         g.add(isi);
         const m = [pintu, ukir, emas].map((b) => { const k = b.clone(); k.side = 2; return k; });
         taruh(isi, timbulkan(daun(), 0.13, 0.012), m[0], 0, 0, -0.06);
-        const panel = (luar, dalam, y0, y1) => {
-            const potong = (i) => { const b = persegi(0.13 + i, y0 + i, L - 0.13 - i, y1 - i); return b; };
+        const panel = (x0, x1, y0, y1) => {
+            const potong = (i) => { const b = persegi(x0 + i, y0 + i, x1 - i, y1 - i); return b; };
             const r = potong(0); r.holes.push(potong(0.045));
             taruh(isi, timbulkan(r, 0.035, 0.012), m[2], 0, 0, 0.075);
             taruh(isi, timbulkan(potong(0.09), 0.025, 0.015), m[1], 0, 0, 0.075);
         };
-        panel(0, 0, 0.16, 0.92);
-        panel(0, 0, 1.06, 2.1);
+        const kolom = Math.max(1, Math.round((L - 0.26) / 1.35)), lebarPanel = (L - 0.26 - (kolom - 1) * 0.12) / kolom;
+        for (let k = 0; k < kolom; k++) {
+            const x0 = 0.13 + k * (lebarPanel + 0.12);
+            panel(x0, x0 + lebarPanel, 0.16, 0.92);
+            panel(x0, x0 + lebarPanel, 1.06, 2.1);
+        }
         // panel atas mengikuti lengkung
         const atas = (i) => { const q = new Shape(), a = 0.13 + i, b = L - 0.13 - i, y = 2.24 + i, p = 3.52 - i * 1.6; q.moveTo(a, y); q.bezierCurveTo(a + 0.02, y + (p - y) * 0.55, a + (b - a) * 0.52, p - (p - y) * 0.26, b, p); q.lineTo(b, y); q.closePath(); return q; };
         const ra = atas(0); ra.holes.push(atas(0.045));
@@ -150,11 +139,11 @@ export function buatGerbang(kanvas) {
         gambar.setSize(w, h, false);
         kamera.aspect = w / h;
         const t = Math.tan((kamera.fov * Math.PI) / 360);
-        // Pilar dan pintu memenuhi layar: lebih lebar di layar mendatar, lebih jangkung di layar tegak.
-        const W = 4.78, H = 4.55, rasio = kamera.aspect * (H / W);
-        const melebar = Math.min(1.42, Math.max(1, rasio * 0.94));
-        tinggi = Math.min(1.6, Math.max(1, 0.86 / rasio));
-        jarak = Math.max((H * tinggi) / 0.95 / (2 * t), (W * melebar) / 0.98 / (2 * t * kamera.aspect)) + 0.8;
+        // Tepat memenuhi layar, juga setelah jendela diubah ukurannya.
+        const rasio = (kamera.aspect * TINGGI) / (2 * (L + TEPI));
+        const melebar = Math.max(1, rasio);
+        tinggi = Math.max(1, 1 / rasio);
+        jarak = (TINGGI * tinggi) / (2 * t) + 0.36;
         gerbang.scale.set(melebar, tinggi, 1);
         gerbang.traverse((o) => { if (o.name) o.scale.set(1 / melebar, 1 / tinggi, 1); });
         warna.repeat.set(2.4 * melebar, 2.4 * tinggi);
@@ -171,9 +160,9 @@ export function buatGerbang(kanvas) {
         mulai ??= kini;
         const a = mulus((kini - mulai) / 2200), b = bukaPada === null ? 0 : (kini - bukaPada) / DURASI;
         halus += (tikus - halus) * 0.06;
-        const ayun = mulus((b - 0.13) / 0.57), maju = mulus((b - 0.36) / 0.64), tengah = 2.27 * tinggi;
+        const ayun = mulus((b - 0.13) / 0.57), maju = mulus((b - 0.36) / 0.64), tengah = (TINGGI / 2) * tinggi;
         const sudut = (antara(-0.4, 0, a) + halus * 0.16) * (1 - mulus(b / 0.5));
-        const r = antara(jarak * antara(1.14, 1, a), -1.75, maju), y = antara(tengah + 0.25, 1.95 * tinggi, mulus(b / 0.7));
+        const r = antara(jarak * antara(1.14, 1, a), -1.75, maju), y = antara(tengah + 0.4 * (1 - a), 1.95 * tinggi, mulus(b / 0.7));
         kamera.position.set(Math.sin(sudut) * r, y, Math.cos(sudut) * r);
         kamera.lookAt(0, antara(tengah, 1.95 * tinggi, mulus(b / 0.6)), r < 1 ? -8 : 0);
         for (const { g: d, s, gelang } of daunPintu) {
