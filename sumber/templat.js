@@ -14,7 +14,7 @@ const lambang = (s, terang, k = '') => {
 };
 const namaSitus = (s) => { const [a, b] = s.nama.includes('Al-Falah') ? [s.nama.slice(0, s.nama.indexOf('Al-Falah')).trim(), s.nama.slice(s.nama.indexOf('Al-Falah')).replace(/\s+/g, ' ').trim()] : ['', s.nama]; return `<span class="font-heading leading-tight"><span class="block text-xs font-medium opacity-80">${e(a)}</span><span class="block text-lg font-semibold">${e(b)}</span></span>`; };
 const VAR = { emas: 'bg-gold text-forest-deep hover:bg-gold-soft', hijau: 'bg-forest text-white hover:bg-forest-deep', gt: 'border border-white/50 text-white hover:border-white hover:bg-white/10', gg: 'border border-forest/30 text-forest hover:border-forest hover:bg-mint' };
-const TB = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-colors duration-300 disabled:opacity-60 ';
+const TB = 'kilau inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition-colors duration-300 disabled:opacity-60 ';
 const tombol = (h, t, v = 'hijau', k = '') => `<a href="${h}" class="${TB}${VAR[v]} ${k}">${t}</a>`;
 const catatan = (s, t, k = '') => (s.mode_contoh ? `<p class="text-sm text-muted ${k}">${t}</p>` : '');
 const tgl = (t) => (t ? new Date(`${t}T12:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Tanggal publikasi belum diisi');

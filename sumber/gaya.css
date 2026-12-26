@@ -85,3 +85,41 @@ html.lenis, html.lenis body { height: auto; }
 .tab-banner span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 @keyframes isi-tab { from { transform: scaleX(0); } }
 [data-banner].berjalan .ikon-main, [data-banner]:not(.berjalan) .ikon-jeda { display: none; }
+
+/* Gerakan saat kursor diarahkan. Memakai rotate/translate/scale supaya tidak bertabrakan dengan animasi gulir (transform). */
+.kilau { position: relative; overflow: hidden; }
+#cincin { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: grid; place-items: center; }
+#cincin::before { content: ""; grid-area: 1 / 1; width: 34px; height: 34px; margin: -17px; border: 1.5px solid var(--color-gold); border-radius: 50%; opacity: 0; scale: 0.4; transition: opacity 0.2s, scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s; }
+#cincin.ada::before { opacity: 0.9; scale: 1; }
+#cincin.ada.besar::before { scale: 1.5; background: #d4af3726; }
+#cincin.ada.tarik::before { scale: 2; background: #062a1f99; }
+#cincin.tekan::before, #cincin.ada.tekan::before { scale: 0.8; }
+#cincin span { position: absolute; translate: 0 0; font-size: 0.8125rem; font-weight: 600; color: #fff; opacity: 0; transition: opacity 0.2s; }
+#cincin.ada.tarik:not(.tekan) span { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    [data-kelompok] { perspective: 1100px; }
+    [data-kelompok] > article, [data-foto] { transition: rotate 0.35s ease-out, scale 0.35s ease-out, box-shadow 0.35s; }
+    [data-kelompok] > article.disorot { scale: 1.015; }
+    [data-foto].disorot { scale: 1.025; z-index: 2; box-shadow: 0 26px 50px -22px #062a1fb3; }
+    :is(a, button).rounded-full { transition: translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.28s, background-color 0.3s, color 0.3s, border-color 0.3s; }
+    :is(a, button).rounded-full:active { scale: 0.96; }
+    .kilau::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, #ffffff59 50%, transparent 65%); translate: -110% 0; pointer-events: none; }
+    .kilau:hover::before { translate: 110% 0; transition: translate 0.7s ease-out; }
+
+    #kepala nav a:not(.rounded-full), footer a, [data-butir] h3 button, dl[data-kelompok] > div, ul[data-kelompok] > li, #kontak dl > div { transition-property: translate, color, opacity; transition-duration: 0.3s; transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    #kepala nav a:not(.rounded-full):hover { translate: 0 -3px; }
+    footer li a:hover { translate: 6px 0; }
+    [data-butir] h3 button:hover { translate: 8px 0; }
+    ul[data-kelompok] > li:hover { translate: 12px 0; }
+    dl[data-kelompok] > div:hover { translate: 0 -6px; }
+    ul[data-kelompok] > li > span:first-child, #kontak dl > div > svg, #kepala > div > a :is(svg, img), figure > svg { transition: scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), rotate 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    ul[data-kelompok] > li:hover > span:first-child { scale: 1.14; rotate: -6deg; }
+    #kontak dl > div:hover > svg { scale: 1.25; rotate: -10deg; }
+    #kepala > div > a:hover :is(svg, img) { scale: 1.1; rotate: 12deg; }
+    figure:hover > svg { scale: 1.2; rotate: -8deg; }
+    [data-buka] img { transition: scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    [data-buka]:hover img { scale: 1.05; }
+    [data-form] :is(input, select, textarea) { transition: border-color 0.25s, box-shadow 0.25s, translate 0.25s; }
+    [data-form] :is(input, select, textarea):hover { translate: 0 -2px; border-color: var(--color-forest); box-shadow: 0 10px 20px -14px #0b3d2e99; }
+}

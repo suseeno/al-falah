@@ -2,6 +2,7 @@ import './gaya.css';
 import { buatGulir, pasangAnimasi } from './animasi.js';
 import { pasangIsi, pasangKepala } from './interaksi.js';
 import { pasangBanner } from './banner.js';
+import { pasangKursor } from './kursor.js';
 import * as T from './templat.js';
 
 const isi = document.getElementById('isi');
@@ -68,6 +69,7 @@ async function mulai() {
     addEventListener('hashchange', tampil);
     addEventListener('popstate', tampil);
     tampil();
+    pasangKursor();
     window.situsSiap = true;
 }
 mulai().catch(() => { document.documentElement.classList.remove('gerak'); isi.innerHTML = '<p style="padding:20vh 8vw;color:#fff;font-size:1.2rem">Halaman gagal dimuat. Periksa koneksi internet, lalu muat ulang.</p>'; });
