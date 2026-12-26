@@ -219,7 +219,7 @@
    "ilustrasi": "kelas",
    "rasio": "lebar",
    "kategori": "Kegiatan Belajar",
-   "tampil": false,
+   "tampil": true,
    "foto": "foto/galeri-my3zya3i0.jpg"
   },
   {
@@ -228,7 +228,7 @@
    "ilustrasi": "quran",
    "rasio": "tegak",
    "kategori": "Kegiatan Keagamaan",
-   "tampil": false,
+   "tampil": true,
    "foto": ""
   },
   {
@@ -237,7 +237,7 @@
    "ilustrasi": "lapangan",
    "rasio": "persegi",
    "kategori": "Kegiatan Ekstrakurikuler",
-   "tampil": false,
+   "tampil": true,
    "foto": ""
   },
   {
