@@ -124,67 +124,34 @@ html.lenis, html.lenis body { height: auto; }
     [data-form] :is(input, select, textarea):hover { translate: 0 -2px; border-color: var(--color-forest); box-shadow: 0 10px 20px -14px #0b3d2e99; }
 }
 
-/* Pembuka: nama yayasan, lalu dua daun pintu terbuka */
+/* Pembuka: nama yayasan dan gerbang 3D */
 .ada-pembuka { overflow: hidden; }
-#pembuka { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; color: #fff; overflow: hidden; cursor: pointer; }
-#pembuka { perspective: max(1500px, 125vw); perspective-origin: 50% 48%; background: var(--color-forest-deep); }
-#pembuka .cahaya { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 75% 95% at 50% 55%, #fffbe6 0%, #fbe8a6 38%, #d4af37cc 70%, #d4af3766 100%); }
-#pembuka .daun { --garis: #d4af3799; position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; backface-visibility: hidden; background: linear-gradient(to var(--arah), #04211a, #0b3d2e 22%, #0d4735 78%, #072e22 97%, #04211a); }
-#pembuka .kiri { --arah: right; left: 0; transform-origin: left center; }
-#pembuka .kanan { --arah: left; right: 0; transform-origin: right center; }
-/* Lengkung besar terbagi di kedua daun pintu */
-#pembuka .bingkai, #pembuka .ukiran { position: absolute; top: 7%; bottom: 25%; border: 2px solid var(--garis); }
-#pembuka .bingkai { box-shadow: inset 0 0 0 7px #04211a80, inset 0 0 0 8.5px #d4af3759, 0 14px 34px #02140f80; }
-#pembuka .ukiran { top: calc(7% + 20px); bottom: calc(25% + 20px); border-width: 1px; border-color: #d4af3740; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M72 36L61.46 46.54V61.46H46.54L36 72L25.46 61.46H10.54V46.54L0 36L10.54 25.46V10.54H25.46L36 0L46.54 10.54H61.46V25.46ZM50.4 36L46.18 40.22V46.18H40.22L36 50.4L31.78 46.18H25.82V40.22L21.6 36L25.82 31.78V25.82H31.78L36 21.6L40.22 25.82H46.18V31.78Z' fill='none' stroke='%23d4af37' stroke-opacity='.17'/%3E%3C/svg%3E"), #062a1f80; }
-#pembuka .kiri .bingkai { left: 11%; right: clamp(16px, 4%, 34px); border-top-left-radius: 100% 58%; }
-#pembuka .kiri .ukiran { left: calc(11% + 20px); right: calc(clamp(16px, 4%, 34px) + 20px); border-top-left-radius: 100% 58%; }
-#pembuka .kanan .bingkai { right: 11%; left: clamp(16px, 4%, 34px); border-top-right-radius: 100% 58%; }
-#pembuka .kanan .ukiran { right: calc(11% + 20px); left: calc(clamp(16px, 4%, 34px) + 20px); border-top-right-radius: 100% 58%; }
-#pembuka .papan { position: absolute; bottom: 5%; height: 15%; border: 2px solid var(--garis); box-shadow: inset 0 0 0 7px #04211a80, inset 0 0 0 8.5px #d4af3759; }
-#pembuka .kiri .papan { left: 11%; right: clamp(16px, 4%, 34px); }
-#pembuka .kanan .papan { right: 11%; left: clamp(16px, 4%, 34px); }
-#pembuka .daun::after { content: ""; position: absolute; top: 0; bottom: 0; width: 3px; background: linear-gradient(#ecd894, #b8932a); }
-#pembuka .kiri::after { right: 0; }
-#pembuka .kanan::after { left: 0; }
-/* Celah pintu diredupkan di belakang nama supaya tulisannya terbaca, lalu menyala saat dibuka */
-#pembuka .isi-pembuka::before { content: ""; position: absolute; inset: 0 50%; width: 60px; margin-left: -30px; background: linear-gradient(90deg, #05251b00, #05251b 30%, #05251b 70%, #05251b00); mask-image: linear-gradient(transparent, #000 12%, #000 84%, transparent); }
-#pembuka .isi-pembuka > * { position: relative; }
-/* Gagang cincin */
-#pembuka .gagang { position: absolute; top: 72%; width: clamp(20px, 3vw, 30px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fbeab0, #d4af37 50%, #8f7222); box-shadow: 0 4px 10px #02140f; }
-#pembuka .gagang u { position: absolute; left: 50%; top: 45%; width: 190%; aspect-ratio: 1; margin-left: -95%; border: clamp(4px, 0.5vw, 6px) solid #d4af37; border-radius: 50%; box-shadow: 0 6px 10px #02140f99, inset 0 2px 3px #02140f80; transform-origin: 50% 0; }
-#pembuka .kiri .gagang { right: clamp(22px, 5%, 46px); }
-#pembuka .kanan .gagang { left: clamp(22px, 5%, 46px); }
-#pembuka .bayang { position: absolute; inset: 0; opacity: 0; background: #02140f; }
-#pembuka .isi-pembuka { position: relative; display: grid; justify-items: center; padding: 1.5rem; text-align: center; transition: opacity 0.3s, scale 0.4s ease-in; }
-#pembuka svg { width: clamp(5.5rem, 16vw, 8.5rem); stroke: var(--color-gold); stroke-width: 1.3; animation: putar-pembuka 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-#pembuka path { stroke-dasharray: 1; animation: gambar 1.3s cubic-bezier(0.5, 0, 0.2, 1) both; }
-#pembuka path:nth-child(2) { animation-delay: 0.15s; }
-#pembuka path:nth-child(3) { animation-delay: 0.3s; }
-#pembuka .nama-atas { margin-top: 1.75rem; font: 500 clamp(1.05rem, 2.6vw, 1.6rem)/1.3 var(--font-heading); color: var(--color-gold-soft); animation: naik-pembuka 0.7s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-#pembuka .nama-utama { font: 600 clamp(2.5rem, 9vw, 6.25rem)/1.12 var(--font-heading); letter-spacing: -0.02em; }
+#pembuka { position: fixed; inset: 0; z-index: 80; color: #fff; overflow: hidden; cursor: pointer; background: radial-gradient(ellipse 70% 60% at 50% 40%, #0d4231, var(--color-forest-deep) 75%); }
+#pembuka .cahaya, #pembuka canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+#pembuka .cahaya { background: radial-gradient(ellipse 60% 80% at 50% 50%, #fffbe6, #fbe8a6 45%, #d4af37cc 100%); }
+#pembuka canvas { transition: opacity 0.7s; }
+#pembuka > svg { position: absolute; left: 50%; top: 36%; width: clamp(5.5rem, 15vw, 8rem); translate: -50% -50%; stroke: var(--color-gold); stroke-width: 1.3; animation: putar-pembuka 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; transition: opacity 0.4s; }
+#pembuka path { stroke-dasharray: 1; animation: gambar 1s cubic-bezier(0.5, 0, 0.2, 1) both; }
+#pembuka path:nth-child(2) { animation-delay: 0.12s; }
+#pembuka path:nth-child(3) { animation-delay: 0.24s; }
+#pembuka.tiga-d canvas { opacity: 1; }
+#pembuka.tiga-d > svg { opacity: 0; }
+#pembuka .isi-pembuka { position: absolute; inset: auto 0 clamp(2.75rem, 7svh, 5rem); display: grid; justify-items: center; padding-inline: 1.5rem; text-align: center; transition: opacity 0.35s, translate 0.45s ease-in; }
+#pembuka .nama-atas { font: 500 clamp(1rem, 2vw, 1.35rem)/1.3 var(--font-heading); color: var(--color-gold-soft); animation: naik-pembuka 0.7s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+#pembuka .nama-utama { font: 600 clamp(2.1rem, 5.6vw, 4.25rem)/1.12 var(--font-heading); letter-spacing: -0.02em; text-shadow: 0 2px 24px #02140f; }
 #pembuka .nama-utama span { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.04em 0.03em 0.1em; }
 #pembuka .nama-utama b { display: inline-block; font-weight: inherit; animation: huruf 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-#pembuka i { width: min(16rem, 60vw); height: 2px; margin-top: 1.4rem; background: var(--color-gold); animation: garis 0.9s 1.35s cubic-bezier(0.6, 0, 0.2, 1) both; }
-#pembuka button { position: absolute; right: max(1.25rem, env(safe-area-inset-right)); bottom: 1.25rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 0.95rem; font-weight: 500; color: #ffffffc7; border-radius: 99px; transition: opacity 0.2s, color 0.2s, translate 0.2s; }
+#pembuka i { width: min(14rem, 55vw); height: 2px; margin-top: 0.9rem; background: var(--color-gold); animation: garis 0.9s 1.35s cubic-bezier(0.6, 0, 0.2, 1) both; }
+#pembuka button { position: absolute; right: 1rem; top: 1rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 0.95rem; font-weight: 500; color: #ffffffd9; border-radius: 99px; transition: opacity 0.2s, color 0.2s, translate 0.2s; }
 #pembuka button:hover { color: #fff; }
-#pembuka.terbuka { pointer-events: none; }
-#pembuka.terbuka .isi-pembuka { opacity: 0; scale: 1.12; }
+#pembuka.terbuka { pointer-events: none; background: none; }
+#pembuka.terbuka .isi-pembuka { opacity: 0; translate: 0 1.5rem; }
 #pembuka.terbuka button { opacity: 0; }
-#pembuka.terbuka { background: none; }
-#pembuka.terbuka .kiri { animation: pintu-kiri 2s both; }
-#pembuka.terbuka .kanan { animation: pintu-kanan 2s both; }
-#pembuka.terbuka .bayang { animation: bayang-pintu 2s both; }
-#pembuka.terbuka .cahaya { animation: cahaya 2s both; }
-#pembuka.terbuka .gagang u { animation: gagang 0.55s ease-in-out both; }
-/* Celah kecil dulu, lalu berayun lebar ke dalam */
-@keyframes pintu-kiri { 0%, 14% { transform: rotateY(0); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); } 34% { transform: rotateY(9deg); animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); } 100% { transform: rotateY(122deg); } }
-@keyframes pintu-kanan { 0%, 14% { transform: rotateY(0); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); } 34% { transform: rotateY(-9deg); animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1); } 100% { transform: rotateY(-122deg); } }
-@keyframes bayang-pintu { 0%, 30% { opacity: 0; } 75%, 100% { opacity: 0.6; } }
-@keyframes cahaya { 0%, 38% { opacity: 1; } 78%, 100% { opacity: 0; } }
-@keyframes gagang { 40% { rotate: 24deg; } }
+#pembuka.terbuka .cahaya { animation: cahaya 2.1s both; }
+#pembuka.pudar { opacity: 0; pointer-events: none; transition: opacity 0.45s; }
+@keyframes cahaya { 0%, 30% { opacity: 1; } 78%, 100% { opacity: 0; } }
 @keyframes gambar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes putar-pembuka { from { rotate: -60deg; } }
 @keyframes naik-pembuka { from { opacity: 0; translate: 0 0.8rem; } }
 @keyframes huruf { from { translate: 0 110%; } }
 @keyframes garis { from { scale: 0 1; } }
-@media (prefers-reduced-motion: reduce) { #pembuka.terbuka { opacity: 0; } }
