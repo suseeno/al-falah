@@ -58,8 +58,15 @@ async function mulai() {
         pasangIsi(gulir);
         pasangForm(d.set);
         document.getElementById('kepala').dataset.halaman = a ? 'berita' : u ? 'pendidikan' : (menu ?? '');
-        lepasBanner = pasangBanner(gulir.gerak);
-        lepas = pasangAnimasi();
+        const hidupkan = () => { lepasBanner = pasangBanner(gulir.gerak); lepas = pasangAnimasi(); };
+        if (window.pembuka) {
+            // Animasi halaman baru dimulai saat gerbang pembuka terbuka.
+            const p = window.pembuka;
+            window.pembuka = null;
+            lepas = lepasBanner = () => {};
+            gulir.berhenti();
+            p.then(() => { gulir.lanjut(); if (kini === hal) { hidupkan(); gulir.ukurUlang(); } });
+        } else hidupkan();
         gulir.ukurUlang();
         gulir.ke(0, true);
         dispatchEvent(new Event('scroll'));
