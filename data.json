@@ -47,24 +47,24 @@
    "ilustrasi": "balok",
    "rincian": [
     {
-     "isi": null,
-     "label": "Nama resmi unit"
+     "label": "Nama resmi unit",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Alamat"
+     "label": "Alamat",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Kepala unit"
+     "label": "Kepala unit",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Akreditasi"
+     "label": "Akreditasi",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Jam belajar"
+     "label": "Jam belajar",
+     "isi": ""
     }
    ],
    "resmi": false,
@@ -81,24 +81,24 @@
    "ilustrasi": "buku",
    "rincian": [
     {
-     "isi": null,
-     "label": "Nama resmi unit"
+     "label": "Nama resmi unit",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Alamat"
+     "label": "Alamat",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Kepala unit"
+     "label": "Kepala unit",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Akreditasi"
+     "label": "Akreditasi",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Jam belajar"
+     "label": "Jam belajar",
+     "isi": ""
     }
    ],
    "resmi": false,
@@ -115,24 +115,24 @@
    "ilustrasi": "sains",
    "rincian": [
     {
-     "isi": null,
-     "label": "Nama resmi unit"
+     "label": "Nama resmi unit",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Alamat"
+     "label": "Alamat",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Kepala unit"
+     "label": "Kepala unit",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Akreditasi"
+     "label": "Akreditasi",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Jam belajar"
+     "label": "Jam belajar",
+     "isi": ""
     }
    ],
    "resmi": false,
@@ -149,24 +149,24 @@
    "ilustrasi": "toga",
    "rincian": [
     {
-     "isi": null,
-     "label": "Nama resmi unit"
+     "label": "Nama resmi unit",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Alamat"
+     "label": "Alamat",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Kepala unit"
+     "label": "Kepala unit",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Akreditasi"
+     "label": "Akreditasi",
+     "isi": ""
     },
     {
-     "isi": null,
-     "label": "Jam belajar"
+     "label": "Jam belajar",
+     "isi": ""
     }
    ],
    "resmi": false,
@@ -343,19 +343,19 @@
  "set": {
   "ajakan_isi": "Wujudkan masa depan generasi yang cerdas, berkarakter, dan berakhlak mulia bersama Yayasan Perguruan Al-Falah.",
   "ajakan_judul": "Mari Bergabung Bersama Keluarga Besar Al-Falah",
-  "alamat": "",
+  "alamat": "Jl. M. Yazid Hamta, Simpang Kanan, Kec. Simpang Kanan, Kabupaten Rokan Hilir, Riau 28992",
   "daftar_biaya": "",
   "daftar_cara": "",
   "daftar_jadwal": "",
   "daftar_syarat": "",
   "deskripsi": "Menghadirkan pendidikan berkualitas untuk generasi yang berilmu, berkarakter, dan berlandaskan nilai-nilai keislaman.",
-  "email": "",
-  "facebook": "",
+  "email": "mialfalah_spkanan@yahoo.com.",
+  "facebook": "https://www.facebook.com/alfalahsimpangkanan/",
   "hero_deskripsi": "Yayasan Perguruan Al-Falah berkomitmen menghadirkan pendidikan berkualitas untuk membentuk generasi masa depan yang berilmu, berkarakter, dan berlandaskan nilai-nilai keislaman.",
   "hero_foto": "",
   "hero_judul": "MEMBANGUN GENERASI CERDAS, BERAKHLAK MULIA, DAN BERPRESTASI",
-  "instagram": "",
-  "jam_layanan": "",
+  "instagram": "https://www.instagram.com/yaspen_alfalah/",
+  "jam_layanan": "Senin–Sabtu, 08.00–16.00 WIB",
   "komitmen": "Menghadirkan pendidikan berkualitas dalam lingkungan yang aman dan nyaman, agar setiap peserta didik tumbuh menjadi pribadi yang berilmu, berkarakter, dan berlandaskan nilai-nilai keislaman.",
   "logo": "foto/logo-my41ahyc0.png",
   "misi": [
@@ -369,20 +369,20 @@
   "nama": "Yayasan Perguruan Al-Falah  Simpang Kanan",
   "nilai": [
    {
-    "isi": "Belajar dengan sungguh-sungguh dan terus ingin tahu.",
-    "nama": "Berilmu"
+    "nama": "Berilmu",
+    "isi": "Belajar dengan sungguh-sungguh dan terus ingin tahu."
    },
    {
-    "isi": "Menjaga adab kepada Allah, sesama, dan lingkungan.",
-    "nama": "Berakhlak mulia"
+    "nama": "Berakhlak mulia",
+    "isi": "Menjaga adab kepada Allah, sesama, dan lingkungan."
    },
    {
-    "isi": "Bertanggung jawab atas diri, tugas, dan pilihannya.",
-    "nama": "Mandiri"
+    "nama": "Mandiri",
+    "isi": "Bertanggung jawab atas diri, tugas, dan pilihannya."
    },
    {
-    "isi": "Siap berkarya dan memberi manfaat di mana pun berada.",
-    "nama": "Berdaya saing"
+    "nama": "Berdaya saing",
+    "isi": "Siap berkarya dan memberi manfaat di mana pun berada."
    }
   ],
   "pengantar": "Kami percaya pendidikan yang baik menumbuhkan ilmu dan akhlak secara bersamaan. Keyakinan itu menjadi dasar setiap kegiatan belajar di lingkungan yayasan.",
@@ -395,7 +395,7 @@
   "statistik_unit": "10",
   "tahun_berdiri": "1985",
   "visi": "Menjadi lembaga pendidikan yang unggul dalam mencetak generasi berilmu, berakhlak mulia, mandiri, dan berdaya saing.",
-  "whatsapp": "",
+  "whatsapp": "6281363694628",
   "youtube": ""
  },
  "banner": [
