@@ -1,5 +1,5 @@
 /** Panel admin: isi situs disimpan sebagai data.json di repo GitHub lewat API resmi GitHub. */
-import { e, saring, meta, HALAMAN, bannerAwal, amankan } from '../bersama.js?v=13';
+import { e, saring, meta, HALAMAN, bannerAwal, amankan } from '../bersama.js?v=16';
 
 // Tolak bila halaman ini ditempelkan di dalam situs lain (clickjacking).
 if (window.top !== window.self) {
