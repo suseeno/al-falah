@@ -46,7 +46,7 @@ async function mulai() {
         if (h === 'isi') return;
         const a = h.startsWith('artikel-') && T.terbit(d).find((x) => `artikel-${x.slug}` === h);
         const u = h.startsWith('unit-') && d.unit.find((x) => x.tampil && `unit-${x.slug}` === h);
-        const [lain, menu, nama] = { 'profil-lengkap': [T.profil, 'profil', 'Profil Yayasan'], 'halaman-pendidikan': [T.pendidikan, 'pendidikan', 'Pendidikan'], 'halaman-galeri': [T.galeri, 'galeri', 'Galeri'], 'semua-berita': [T.berita, 'berita', 'Berita dan Artikel'], 'halaman-kontak': [T.kontak, 'kontak', 'Kontak'], pendaftaran: [T.pendaftaran, '-', 'Informasi Pendaftaran'] }[h] ?? [];
+        const [lain, menu, nama] = { 'profil-lengkap': [T.profil, 'profil', 'Profil Yayasan'], 'halaman-pendidikan': [T.pendidikan, 'pendidikan', 'Pendidikan'], 'halaman-galeri': [T.galeri, 'galeri', 'Galeri'], 'halaman-prestasi': [T.prestasi, 'prestasi', 'Prestasi'], 'semua-berita': [T.berita, 'berita', 'Berita dan Artikel'], 'halaman-kontak': [T.kontak, 'kontak', 'Kontak'], pendaftaran: [T.pendaftaran, '-', 'Informasi Pendaftaran'] }[h] ?? [];
         const hal = a || u || lain ? h : 'beranda';
         const ke = (langsung) => { const el = document.getElementById(h); if (el) gulir.ke(el, langsung); };
         if (hal === kini) return ke(false);

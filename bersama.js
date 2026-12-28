@@ -28,7 +28,7 @@ export function meta(s) {
 /** Halaman menu beserta alamatnya di situs. */
 export const HALAMAN = {
     Beranda: '#beranda', 'Profil Yayasan': '#profil-lengkap', Pendidikan: '#halaman-pendidikan', Galeri: '#halaman-galeri',
-    Berita: '#semua-berita', Kontak: '#halaman-kontak', Pendaftaran: '#pendaftaran',
+    Prestasi: '#halaman-prestasi', Berita: '#semua-berita', Kontak: '#halaman-kontak', Pendaftaran: '#pendaftaran',
 };
 
 /** Isi banner awal, dipakai selama banner belum pernah disimpan dari panel admin. */
@@ -53,6 +53,7 @@ export function bannerAwal({ set: s }) {
         ['Kontak', 'Rencanakan kunjungan Anda', 'Hubungi kami lebih dulu supaya kunjungan Anda bisa disiapkan.', 'taman', 'Informasi Pendaftaran', daftar],
         ['Pendaftaran', 'Informasi Pendaftaran', `Jadwal, persyaratan, biaya, dan cara mendaftar di ${s.nama}.`, 'toga', 'Hubungi Kami', kontak],
         ['Pendaftaran', 'Langkah awal untuk masa depan anak', 'Temukan jenjang yang sesuai dengan usia dan kebutuhannya.', 'balok', 'Lihat Unit Pendidikan', unit],
+        ['Prestasi', 'Prestasi', 'Capaian siswa, guru, dan madrasah di lingkungan yayasan.', 'piala', '', ''],
     ].map(([halaman, judul, isi, ilustrasi, tombol, tautan, foto = ''], i) => ({ id: 1001 + i, halaman, judul, isi, ilustrasi, tombol, tautan, foto, tampil: true }));
 }
 
@@ -66,7 +67,7 @@ const JENIS = { teks: 'string', ya: 'boolean' };
 export function amankan(d) {
     const foto = (f) => (typeof f === 'string' && BERKAS.test(f) ? f : '');
     const kata = (k) => (typeof k === 'string' && /^[a-z0-9-]{1,120}$/.test(k) ? k : '');
-    for (const k of ['banner', 'artikel', 'unit', 'keunggulan', 'galeri', 'kategori', 'testimoni']) {
+    for (const k of ['banner', 'artikel', 'unit', 'keunggulan', 'prestasi', 'galeri', 'kategori', 'testimoni']) {
         if (k === 'banner' && d[k] === undefined) continue;
         d[k] = (Array.isArray(d[k]) ? d[k] : []).filter((x) => x && typeof x === 'object');
         d[k].forEach((x, i) => {

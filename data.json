@@ -225,6 +225,18 @@
    "tampil": true
   }
  ],
+ "prestasi": [
+  {
+   "id": 1020,
+   "judul": "Akreditasi A Madrasah Aliyah",
+   "peraih": "MA Al-Falah",
+   "tahun": "2024",
+   "tingkat": "",
+   "isi": "Peringkat A dari Badan Akreditasi Nasional (BAN-PDM), berlaku sampai 2029. Peringkat yang sama juga diraih pada 2019.",
+   "foto": "",
+   "tampil": true
+  }
+ ],
  "galeri": [
   {
    "id": 13,
