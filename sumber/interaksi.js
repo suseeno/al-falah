@@ -12,6 +12,7 @@ export function pasangKepala(gulir) {
         if (fokus) tombol.focus();
     };
     const segarkan = () => {
+        kepala.classList.toggle('padat', scrollY > 24 || kepala.classList.contains('buka'));
         let kini = kepala.dataset.halaman || null;
         for (const a of $$('[data-bagian]', kepala)) {
             if (kepala.dataset.halaman) break;
@@ -22,7 +23,7 @@ export function pasangKepala(gulir) {
     };
     tombol.addEventListener('click', () => {
         if (kepala.classList.contains('buka')) return tutup();
-        kepala.classList.add('buka');
+        kepala.classList.add('buka', 'padat');
         tombol.setAttribute('aria-expanded', 'true');
         tombol.setAttribute('aria-label', 'Tutup menu');
     });
@@ -42,11 +43,28 @@ export function pasangKepala(gulir) {
         history.pushState(null, '', a.hash);
         gulir.ke(tujuan);
     });
+
+    const wa = document.getElementById('tombol-wa');
+    const info = document.getElementById('info-wa');
+    wa?.addEventListener('click', () => { info.hidden = !info.hidden; wa.setAttribute('aria-expanded', String(!info.hidden)); });
+    info?.addEventListener('click', (e) => { if (e.target.closest('a')) { info.hidden = true; wa.setAttribute('aria-expanded', 'false'); } });
 }
 
 export function pasangIsi(gulir) {
+    for (const b of $$('[data-akordeon] button')) {
+        b.addEventListener('click', () => {
+            const ini = b.closest('[data-butir]');
+            for (const x of $$('[data-butir]', b.closest('[data-akordeon]'))) {
+                const buka = x === ini && !x.classList.contains('terbuka');
+                x.classList.toggle('terbuka', buka);
+                x.querySelector('button').setAttribute('aria-expanded', String(buka));
+            }
+            setTimeout(() => gulir.ukurUlang(), 450);
+        });
+    }
     pasangGaleri(gulir);
     pasangTestimoni();
+    pasangForm();
 }
 
 function pasangGaleri(gulir) {
@@ -98,5 +116,40 @@ function pasangTestimoni() {
     rel.addEventListener('keydown', (e) => {
         const arah = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
         if (arah) { e.preventDefault(); ke(kini() + arah); }
+    });
+}
+
+function pasangForm() {
+    const form = document.querySelector('[data-form-kontak]');
+    if (!form) return;
+    const status = form.querySelector('[role=status]');
+    const tombol = form.querySelector('[type=submit]');
+    const galat = (nama, teks = '') => {
+        form.elements[nama].setAttribute('aria-invalid', String(!!teks));
+        form.querySelector(`#e-${nama}`).textContent = teks;
+    };
+    form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') galat(e.target.name); status.textContent = ''; });
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const label = tombol.textContent;
+        tombol.disabled = true;
+        tombol.textContent = 'Mengirim…';
+        status.textContent = '';
+        ['nama', 'kontak', 'topik', 'pesan'].forEach((k) => galat(k));
+        try {
+            const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+            if (r.status === 422) {
+                const { errors } = await r.json();
+                Object.entries(errors).forEach(([k, [t]]) => galat(k, t));
+                form.elements[Object.keys(errors)[0]].focus();
+            } else if (r.status === 419) status.textContent = 'Halaman sudah terlalu lama terbuka. Salin pesan Anda, lalu muat ulang halaman.';
+            else if (r.status === 429) status.textContent = 'Terlalu banyak pesan dalam waktu singkat. Coba lagi satu menit lagi.';
+            else if (!r.ok) throw new Error(r.status);
+            else { status.textContent = (await r.json()).pesan; form.reset(); }
+        } catch {
+            status.textContent = 'Pesan gagal terkirim. Periksa koneksi, lalu tekan Kirim Pesan lagi.';
+        }
+        tombol.disabled = false;
+        tombol.textContent = label;
     });
 }
