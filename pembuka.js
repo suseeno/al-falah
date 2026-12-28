@@ -1,5 +1,6 @@
 /**
- * Pembuka: logo dan nama yayasan tampil sebentar, lalu memudar ke beranda.
+ * Pembuka: logo dan nama yayasan tampil sebentar, lalu logonya terbang ke tempatnya di menu
+ * sementara beranda terbuka di belakangnya.
  * Dimuat paling awal supaya langsung tampil. Hanya untuk beranda; tautan langsung
  * ke halaman lain (misalnya artikel yang dibagikan) dibuka tanpa pembuka.
  */
@@ -56,9 +57,17 @@
         clearInterval(jam);
         removeEventListener('keydown', tekan);
         document.documentElement.classList.remove('ada-pembuka');
-        el.classList.add('pudar');
+        const tujuan = !tenang && scrollY < 5 && document.querySelector('#kepala img.logo-terang'), medali = el.querySelector('.medali');
+        if (tujuan && muka.querySelector('img') && el.classList.contains('mulai')) {
+            const a = medali.getBoundingClientRect(), b = tujuan.getBoundingClientRect();
+            medali.style.translate = `${b.left + b.width / 2 - a.left - a.width / 2}px ${b.top + b.height / 2 - a.top - a.height / 2}px`;
+            medali.style.scale = b.width / a.width;
+            tujuan.style.visibility = 'hidden';
+            setTimeout(() => { tujuan.style.visibility = ''; }, 900);
+            el.classList.add('terbang');
+        } else el.classList.add('pudar');
         lanjut();
-        setTimeout(() => el.remove(), 650);
+        setTimeout(() => el.remove(), 1100);
     };
     const jam = setInterval(() => {
         const kini = performance.now(), t = kini - mulai;

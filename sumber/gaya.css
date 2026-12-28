@@ -157,9 +157,27 @@ html.lenis, html.lenis body { height: auto; }
     [data-saring]:not([aria-pressed="true"]):hover { background: var(--color-gold-soft); }
 }
 
+/* Beranda saat pertama dibuka */
+.masuk .tampak [data-hero-latar] { animation: foto-masuk 2.4s cubic-bezier(0.16, 0.7, 0.2, 1) backwards; }
+.masuk [data-kendali] > * { animation: naik-masuk 0.7s 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.masuk [data-kendali] > :nth-child(2) { animation-delay: 1.18s; }
+.masuk [data-kendali] > :nth-child(3) { animation-delay: 1.26s; }
+.masuk [data-kendali] > :nth-child(4) { animation-delay: 1.34s; }
+#kepala.masuk nav:first-of-type a, #kepala.masuk #tombol-menu, #kepala.masuk .font-heading { animation: turun-masuk 0.6s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+#kepala.masuk nav:first-of-type a:nth-child(2) { animation-delay: 0.62s; }
+#kepala.masuk nav:first-of-type a:nth-child(3) { animation-delay: 0.69s; }
+#kepala.masuk nav:first-of-type a:nth-child(4) { animation-delay: 0.76s; }
+#kepala.masuk nav:first-of-type a:nth-child(5) { animation-delay: 0.83s; }
+#kepala.masuk nav:first-of-type a:nth-child(6) { animation-delay: 0.9s; }
+#kepala.masuk nav:first-of-type a:nth-child(7) { animation-delay: 0.97s; }
+@keyframes foto-masuk { from { scale: 1.22; } }
+@keyframes naik-masuk { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes turun-masuk { from { opacity: 0; translate: 0 -1.25rem; } }
+
 /* Pembuka: logo dan nama yayasan */
 .ada-pembuka { overflow: hidden; }
-#pembuka { position: fixed; inset: 0; z-index: 80; color: #fff; overflow: hidden; cursor: pointer; background: radial-gradient(ellipse 70% 60% at 50% 40%, #0d4231, var(--color-forest-deep) 75%); }
+#pembuka { position: fixed; inset: 0; z-index: 80; color: #fff; overflow: hidden; cursor: pointer; }
+#pembuka::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 40%, #0d4231, var(--color-forest-deep) 75%); transition: opacity 0.8s ease-out; }
 #pembuka .isi-pembuka { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; padding: 1.5rem; padding-bottom: 9svh; text-align: center; visibility: hidden; transition: opacity 0.35s, scale 0.45s ease-in; }
 #pembuka.mulai .isi-pembuka { visibility: visible; }
 #pembuka:not(.mulai) .isi-pembuka * { animation: none !important; }
@@ -178,6 +196,12 @@ html.lenis, html.lenis body { height: auto; }
 #pembuka i { width: min(14rem, 55vw); height: 2px; margin-top: 0.8rem; background: var(--color-gold); animation: garis 0.8s 1.9s cubic-bezier(0.6, 0, 0.2, 1) both; }
 #pembuka button { position: absolute; right: 1rem; top: 1rem; min-height: 2.75rem; padding: 0.5rem 1.1rem; font-size: 0.95rem; font-weight: 500; color: #fff; background: #03170fb8; border-radius: 99px; transition: opacity 0.2s, color 0.2s, translate 0.2s; }
 #pembuka button:hover { color: #fff; }
+#pembuka.terbang { pointer-events: none; }
+#pembuka.terbang::before, #pembuka.terbang button, #pembuka.terbang .isi-pembuka > :not(.medali), #pembuka.terbang .medali > svg { opacity: 0; }
+#pembuka.terbang .isi-pembuka > :not(.medali), #pembuka.terbang .medali > svg { animation: none; transition: opacity 0.25s; }
+#pembuka.terbang .medali { transition: translate 0.9s cubic-bezier(0.6, 0, 0.15, 1), scale 0.9s cubic-bezier(0.6, 0, 0.15, 1); }
+#pembuka.terbang .muka { border-radius: 0; box-shadow: none; transition: border-radius 0.9s cubic-bezier(0.6, 0, 0.15, 1), box-shadow 0.4s; }
+#pembuka.terbang .muka img { width: 100%; height: 100%; transition: width 0.9s, height 0.9s; }
 #pembuka.pudar { opacity: 0; pointer-events: none; transition: opacity 0.6s; }
 @keyframes gambar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes medali { from { transform: rotateY(-170deg) scale(0.35); opacity: 0; } 35% { opacity: 1; } to { transform: none; } }

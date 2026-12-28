@@ -59,14 +59,19 @@ async function mulai() {
         pasangIsi(gulir);
         pasangForm(d.set);
         document.getElementById('kepala').dataset.halaman = a ? 'berita' : u ? 'pendidikan' : (menu ?? '');
-        const hidupkan = () => { lepasBanner = pasangBanner(gulir.gerak); lepas = pasangAnimasi(); };
+        const hidupkan = (pertama) => {
+            // Beranda masuk bertahap: foto mundur perlahan, kendali banner naik, dan menu turun pada kunjungan pertama.
+            if (hal === 'beranda' && scrollY < 40) for (const x of [isi.querySelector('[data-banner]'), pertama && document.getElementById('kepala')]) if (x) { x.classList.add('masuk'); setTimeout(() => x.classList.remove('masuk'), 2800); }
+            lepasBanner = pasangBanner(gulir.gerak); // Tulisan menunggu sebentar supaya tidak tertutup logo yang sedang terbang ke menu.
+            if (pertama) { const jam = setTimeout(() => { lepas = pasangAnimasi(); gulir.ukurUlang(); }, 520); lepas = () => clearTimeout(jam); } else lepas = pasangAnimasi();
+        };
         if (window.pembuka) {
             // Animasi halaman baru dimulai saat pembuka memudar.
             const p = window.pembuka;
             window.pembuka = null;
             lepas = lepasBanner = () => {};
             gulir.berhenti();
-            p.then(() => { gulir.lanjut(); if (kini === hal) { hidupkan(); gulir.ukurUlang(); } });
+            p.then(() => { gulir.lanjut(); if (kini === hal) { hidupkan(true); gulir.ukurUlang(); } });
         } else hidupkan();
         gulir.ukurUlang();
         gulir.ke(0, true);
