@@ -61,7 +61,7 @@ async function mulai() {
         document.getElementById('kepala').dataset.halaman = a ? 'berita' : u ? 'pendidikan' : (menu ?? '');
         const hidupkan = () => { lepasBanner = pasangBanner(gulir.gerak); lepas = pasangAnimasi(); };
         if (window.pembuka) {
-            // Animasi halaman baru dimulai saat gerbang pembuka terbuka.
+            // Animasi halaman baru dimulai saat pembuka memudar.
             const p = window.pembuka;
             window.pembuka = null;
             lepas = lepasBanner = () => {};
