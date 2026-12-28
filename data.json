@@ -10,7 +10,7 @@
    "terbit": true,
    "contoh": false,
    "tanggal": "2026-12-26",
-   "foto": "foto/artikel-my4gmk3z0.jpg"
+   "foto": "foto/ilustrasi-artikel-1.jpg"
   },
   {
    "id": 2,
@@ -22,7 +22,7 @@
    "terbit": true,
    "contoh": true,
    "tanggal": "",
-   "foto": ""
+   "foto": "foto/ilustrasi-artikel-2.jpg"
   },
   {
    "id": 3,
@@ -34,7 +34,7 @@
    "terbit": true,
    "contoh": true,
    "tanggal": "",
-   "foto": ""
+   "foto": "foto/ilustrasi-artikel-3.jpg"
   }
  ],
  "unit": [
@@ -233,7 +233,7 @@
    "rasio": "lebar",
    "kategori": "Kegiatan Belajar",
    "tampil": true,
-   "foto": "foto/galeri-my3zya3i0.jpg"
+   "foto": "foto/ilustrasi-galeri-13.jpg"
   },
   {
    "id": 14,
@@ -242,7 +242,7 @@
    "rasio": "tegak",
    "kategori": "Kegiatan Keagamaan",
    "tampil": true,
-   "foto": ""
+   "foto": "foto/ilustrasi-galeri-14.jpg"
   },
   {
    "id": 15,
@@ -251,7 +251,7 @@
    "rasio": "persegi",
    "kategori": "Kegiatan Ekstrakurikuler",
    "tampil": true,
-   "foto": ""
+   "foto": "foto/ilustrasi-galeri-15.jpg"
   },
   {
    "id": 16,
@@ -260,7 +260,7 @@
    "rasio": "tegak",
    "kategori": "Prestasi Siswa",
    "tampil": true,
-   "foto": ""
+   "foto": "foto/ilustrasi-galeri-16.jpg"
   },
   {
    "id": 17,
@@ -269,7 +269,7 @@
    "rasio": "lebar",
    "kategori": "Acara Yayasan",
    "tampil": true,
-   "foto": ""
+   "foto": "foto/ilustrasi-galeri-17.jpg"
   },
   {
    "id": 18,
@@ -278,7 +278,7 @@
    "rasio": "persegi",
    "kategori": "Kegiatan Belajar",
    "tampil": true,
-   "foto": ""
+   "foto": "foto/ilustrasi-galeri-18.jpg"
   },
   {
    "id": 19,
@@ -287,7 +287,7 @@
    "rasio": "tegak",
    "kategori": "Kegiatan Belajar",
    "tampil": true,
-   "foto": ""
+   "foto": "foto/ilustrasi-galeri-19.jpg"
   },
   {
    "id": 20,
@@ -296,7 +296,7 @@
    "rasio": "lebar",
    "kategori": "Kegiatan Ekstrakurikuler",
    "tampil": true,
-   "foto": ""
+   "foto": "foto/ilustrasi-galeri-20.jpg"
   },
   {
    "id": 21,
@@ -305,7 +305,7 @@
    "rasio": "persegi",
    "kategori": "Kegiatan Belajar",
    "tampil": true,
-   "foto": ""
+   "foto": "foto/ilustrasi-galeri-21.jpg"
   }
  ],
  "kategori": [
