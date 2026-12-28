@@ -29,9 +29,8 @@
 }
 
 @utility wadah { width: 100%; max-width: 77.5rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-@utility bagian { padding-block: clamp(5rem, 10vw, 8.5rem); }
-@utility judul-bagian { font-size: clamp(1.85rem, 3.6vw, 2.9rem); }
-@utility lengkung { clip-path: url(#klip-lengkung); }
+@utility bagian { padding-block: clamp(3.5rem, 6.5vw, 5.5rem); }
+@utility judul-bagian { font-size: clamp(1.55rem, 2.6vw, 2.1rem); }
 
 /* Teks dari editor panel admin */
 .isi-kaya > * + * { margin-top: 1rem; }
@@ -43,17 +42,11 @@
 .isi-kaya a { text-decoration: underline; text-underline-offset: 4px; }
 .isi-kaya blockquote { padding-left: 1.5rem; border-left: 2px solid var(--color-gold); font-size: 1.15em; }
 
-/* Akordeon */
-.lipat { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.lipat > div { overflow: hidden; visibility: hidden; transition: visibility 0.4s; }
-[aria-expanded="true"] .tanda { transform: rotate(45deg); }
-.terbuka > .lipat { grid-template-rows: 1fr; }
-.terbuka > .lipat > div { visibility: visible; }
-
 /* Navigasi */
-#kepala.padat { background: #fff; color: var(--color-forest); box-shadow: 0 1px 0 #0b3d2e1f; }
-#kepala.padat .logo-terang, #kepala:not(.padat) .logo-gelap { display: none; }
+.menu { box-shadow: inset 0 0 0 var(--color-gold); transition: box-shadow 0.2s, color 0.2s; }
+.menu:hover, .menu[aria-current] { box-shadow: inset 0 -4px 0 var(--color-gold); }
 #menu-ponsel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.4s; }
+#kepala:not(.buka) #menu-ponsel > div { border-width: 0; }
 #kepala.buka #menu-ponsel { grid-template-rows: 1fr; visibility: visible; }
 #kepala.buka .ikon-buka, #kepala:not(.buka) .ikon-tutup { display: none; }
 
@@ -63,7 +56,7 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: clip; }
 
 /* Keadaan awal animasi. Kelas "gerak" hanya ada bila pengunjung mengizinkan gerakan. */
-.gerak :is([data-muncul], [data-kelompok] > *, [data-judul], [data-buka]) { visibility: hidden; }
+.gerak :is([data-kelompok] > *, [data-buka]) { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -76,85 +69,29 @@ html.lenis, html.lenis body { height: auto; }
 .lapis { position: absolute; inset: -1.25rem; transform: translate3d(calc(var(--p) * -45% - var(--dx) * 0.45 + var(--mx) * var(--d, 14px)), calc(var(--my) * var(--d, 14px)), 0); transition: transform 0.48s cubic-bezier(0.22, 0.8, 0.2, 1); }
 .ditarik { cursor: grabbing; user-select: none; }
 .ditarik :is(.slide, .lapis), .langsung :is(.slide, .lapis) { transition: none; }
-.tab-banner { position: relative; min-width: 0; flex: 0 1 13rem; padding: 0.75rem 0 0.35rem; text-align: left; font-size: 0.875rem; font-weight: 500; line-height: 1.35; color: #ffffffb8; transition: color 0.2s; }
-.tab-banner:hover, .tab-banner[aria-current] { color: #fff; }
-.tab-banner i { position: absolute; inset: 0 0 auto; height: 3px; border-radius: 2px; background: #ffffff47; overflow: hidden; transition: background-color 0.2s; }
-.tab-banner:hover i { background: #ffffff8c; }
+.tab-banner { position: relative; width: 2.25rem; height: 2.75rem; }
+.tab-banner i { position: absolute; inset: calc(50% - 2px) 0 auto; height: 4px; background: #ffffff57; overflow: hidden; transition: background-color 0.2s; }
+.tab-banner:hover i { background: #ffffffa6; }
 .tab-banner[aria-current] i::after { content: ""; position: absolute; inset: 0; background: var(--color-gold); transform-origin: left; }
 .berjalan .tab-banner[aria-current] i::after { animation: isi-tab 6s linear; }
-.tab-banner span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 @keyframes isi-tab { from { transform: scaleX(0); } }
 [data-banner].berjalan .ikon-main, [data-banner]:not(.berjalan) .ikon-jeda { display: none; }
 
-/* Gerakan saat kursor diarahkan. Memakai rotate/translate/scale supaya tidak bertabrakan dengan animasi gulir (transform). */
-.kilau { position: relative; overflow: hidden; }
-#cincin { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; display: grid; place-items: center; }
-#cincin::before { content: ""; grid-area: 1 / 1; width: 34px; height: 34px; margin: -17px; border: 1.5px solid var(--color-gold); border-radius: 50%; opacity: 0; scale: 0.4; transition: opacity 0.2s, scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s; }
-#cincin.ada::before { opacity: 0.9; scale: 1; }
-#cincin.ada.besar::before { scale: 1.5; background: #d4af3726; }
-#cincin.ada.tarik::before { scale: 2; background: #062a1f99; }
-#cincin.tekan::before, #cincin.ada.tekan::before { scale: 0.8; }
-#cincin span { position: absolute; translate: 0 0; font-size: 0.8125rem; font-weight: 600; color: #fff; opacity: 0; transition: opacity 0.2s; }
-#cincin.ada.tarik:not(.tekan) span { opacity: 1; }
-
+/* Hover: foto membesar ke arah kursor, tajuk bergaris, baris bergeser, tombol tertekan. */
+.tajuk { background: linear-gradient(var(--color-gold), var(--color-gold)) 0 100% / 0 2px no-repeat; transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+span.tajuk { width: fit-content; }
+.baris:hover .tajuk, .baris:focus-visible .tajuk { background-size: 100% 2px; }
+.tombol:active { translate: 0 1px; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    [data-kelompok] { perspective: 1100px; }
-    [data-kelompok] > article, [data-foto] { transition: rotate 0.35s ease-out, scale 0.35s ease-out, box-shadow 0.35s; }
-    [data-kelompok] > article.disorot { scale: 1.015; }
-    [data-foto].disorot { scale: 1.025; z-index: 2; box-shadow: 0 26px 50px -22px #062a1fb3; }
-    :is(a, button).rounded-full { transition: translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.28s, background-color 0.3s, color 0.3s, border-color 0.3s; }
-    :is(a, button).rounded-full:active { scale: 0.96; }
-    .kilau::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, #ffffff59 50%, transparent 65%); translate: -110% 0; pointer-events: none; }
-    .kilau:hover::before { translate: 110% 0; transition: translate 0.7s ease-out; }
-
-    #kepala nav a:not(.rounded-full), footer a, [data-butir] h3 button, dl[data-kelompok] > div, ul[data-kelompok] > li, #kontak dl > div { transition-property: translate, color, opacity; transition-duration: 0.3s; transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-    #kepala nav a:not(.rounded-full):hover { translate: 0 -3px; }
-    footer li a:hover { translate: 6px 0; }
-    [data-butir] h3 button:hover { translate: 8px 0; }
-    ul[data-kelompok] > li:hover { translate: 12px 0; }
-    dl[data-kelompok] > div:hover { translate: 0 -6px; }
-    ul[data-kelompok] > li > span:first-child, #kontak dl > div > svg, #kepala > div > a :is(svg, img), figure > svg { transition: scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), rotate 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
-    ul[data-kelompok] > li:hover > span:first-child { scale: 1.14; rotate: -6deg; }
-    #kontak dl > div:hover > svg { scale: 1.25; rotate: -10deg; }
-    #kepala > div > a:hover :is(svg, img) { scale: 1.1; rotate: 12deg; }
-    figure:hover > svg { scale: 1.2; rotate: -8deg; }
-    [data-buka] img { transition: scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    [data-buka]:hover img { scale: 1.05; }
-    [data-form] :is(input, select, textarea) { transition: border-color 0.25s, box-shadow 0.25s, translate 0.25s; }
-    [data-form] :is(input, select, textarea):hover { translate: 0 -2px; border-color: var(--color-forest); box-shadow: 0 10px 20px -14px #0b3d2e99; }
-}
-
-/* Hover: cahaya emas mengikuti kursor, kata pada judul, dan baris daftar */
-@media (hover: hover) and (pointer: fine) {
-    [data-kelompok] > article, [data-form], [data-rel], #keunggulan dl > div, aside { position: relative; }
-    :is([data-kelompok] > article, [data-foto], [data-form], [data-buka], #kontak .min-h-80, #keunggulan dl > div, main .bg-mint[data-muncul], aside)::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s; background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), #d4af3747, transparent 72%); box-shadow: inset 0 0 0 2px #d4af37; }
-    .menyala::after { opacity: 1 !important; }
-    #pendidikan [data-kelompok] > article::after, #keunggulan dl[data-kelompok] > div::after { inset: -1rem; border-radius: 1.5rem; }
-    [data-buka]::after { border-radius: inherit; }
-
-    .kata { display: inline-block; transition: color 0.25s, translate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
-    .kata:hover { color: #9a7412; translate: 0 -0.09em; transition-duration: 0.08s; }
-    :is(.text-white, .bg-forest, .bg-forest-deep) .kata:hover { color: var(--color-gold); }
-
-    main p, main dd, main blockquote, main h3 { transition: color 0.25s; }
-    main p.text-muted:hover, main dd.text-muted:hover, blockquote:hover { color: var(--color-forest); }
-    main :is(.text-white, .bg-forest) p:hover { color: #fff; }
-    :is(article, li, figure, div):hover > h3.text-forest, li:hover h3, article:hover h3, figure:hover figcaption span:first-child { color: #8a6810; }
-
-    ul[data-kelompok] > li, [data-butir] h3 button, #kontak dl > div, main dl.border-t > div { position: relative; }
-    :is(ul[data-kelompok] > li, [data-butir] h3 button, #kontak dl > div, main dl.border-t > div)::before { content: ""; position: absolute; inset: 0 -0.9rem; z-index: -1; border-radius: 0.9rem; background: #d4af371f; opacity: 0; scale: 0.96 1; transition: opacity 0.25s, scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    :is(ul[data-kelompok] > li, #kontak dl > div, main dl.border-t > div):hover::before, [data-butir] h3 button:hover::before { opacity: 1; scale: 1; }
-    ul[data-kelompok], [data-akordeon], #kontak dl, main dl.border-t { isolation: isolate; }
-
-    #keunggulan dl > div dd span { display: inline-block; transition: scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), color 0.3s; transform-origin: left bottom; }
-    #keunggulan dl > div:hover dd span { scale: 1.1; color: var(--color-gold); }
-    #kepala nav a:not(.rounded-full):hover { color: #b8902a; }
-    #kepala:not(.padat) nav a:not(.rounded-full):hover { color: var(--color-gold-soft); }
-    footer p, footer li { transition: color 0.25s; }
-    footer p:hover, footer li:hover { color: #fff; }
-    footer li a:hover { color: var(--color-gold); }
-    section > svg[data-putar], .wadah svg[data-putar] { transition: scale 0.6s; }
-    [data-saring]:not([aria-pressed="true"]):hover { background: var(--color-gold-soft); }
+    [data-zoom] img { transform-origin: var(--zx, 50%) var(--zy, 50%); transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    [data-zoom]:hover img, .baris:hover [data-zoom] img { scale: 1.07; }
+    .baris h3, .data > div > dt, footer li a { transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s; }
+    .baris:hover h3, .data > div:hover > dt { translate: 6px 0; }
+    footer li a:hover { translate: 4px 0; }
+    .tombol { transition: translate 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s; }
+    .tombol:hover { translate: 0 -2px; }
+    [data-form] :is(input, select, textarea) { transition: border-color 0.2s; }
+    [data-form] :is(input, select, textarea):hover { border-color: var(--color-forest); }
 }
 
 /* Pembuka: nama yayasan dan gerbang 3D */
